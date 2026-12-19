@@ -2,6 +2,27 @@
 
 这份文档面向修改代码或重新跑验证的人；日常安装和使用请看 [README.md](README.md)。
 
+## 项目官网
+
+官网位于 [`docs/`](docs/)，由 GitHub Pages 从 `main` 分支的 `/docs` 目录直接托管：
+
+<https://zta-misaki.github.io/WheelSeek/>
+
+它是零依赖的静态站点，只有 `index.html`、`site.css`、`site.js`、`favicon.svg`、`og-card.png` 和既有的截图 / 图标。页面包含可交互的模拟播放器（滚轮与方向键都可在演示区域内步进 5 秒）、弹窗明暗预览和主题切换；没有外部字体、第三方脚本或分析工具，主题偏好只写入 `localStorage`。
+
+本地预览：
+
+```bash
+python3 -m http.server 8000 --directory docs
+# http://localhost:8000/
+```
+
+站点由仓库 Pages 自动发布，无需构建步骤。修改后需等待 GitHub Pages 部署完成再检查线上：
+
+```bash
+curl -I https://zta-misaki.github.io/WheelSeek/
+```
+
 ## 运行环境
 
 - 扩展：Manifest V3，最低 Chrome / Chromium **114**（用到原生 Popover 顶层显示与 `:popover-open`）。
@@ -52,6 +73,7 @@ E2E 会：
 | `tests/fixtures/` | 测试页与 iframe 夹具；视频在 `tests/fixtures/downloads/sintel-trailer.mp4` |
 | `tools/generate_icons.py` | 从代码绘制图标 |
 | `tools/package.py` | 生成干净发布目录、zip 和 SHA-256 校验文件 |
+| `docs/index.html` / `site.css` / `site.js` | 简洁的官网、交互演示、主题与设置预览 |
 
 ## 设置模型
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zta-misaki.github.io/WheelSeek/sitemap.xml

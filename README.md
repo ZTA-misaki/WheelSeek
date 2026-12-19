@@ -4,7 +4,7 @@
 
 Manifest V3 · Chrome 114+ · v1.0.0
 
-**GitHub：** [ZTA-misaki/WheelSeek](https://github.com/ZTA-misaki/WheelSeek) · **下载：** [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · **反馈：** [Issues](https://github.com/ZTA-misaki/WheelSeek/issues)
+**官网：** [zta-misaki.github.io/WheelSeek](https://zta-misaki.github.io/WheelSeek/) · **GitHub：** [ZTA-misaki/WheelSeek](https://github.com/ZTA-misaki/WheelSeek) · **下载：** [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · **反馈：** [Issues](https://github.com/ZTA-misaki/WheelSeek/issues)
 
 | 明亮主题（按秒） | 暗色主题（按帧） |
 | --- | --- |
@@ -125,7 +125,7 @@ WheelSeek/
 ├── content.js           # 滚轮拦截、视频定位、按帧控制、提示层
 ├── popup.html/css/js    # 设置弹窗
 ├── icons/               # 16 / 32 / 48 / 128 图标
-├── docs/                # 界面截图与图标
+├── docs/                # GitHub Pages 官网、界面截图与图标
 ├── tests/               # 单元测试、E2E、测试页与视频
 ├── tools/               # 图标生成与打包脚本
 ├── dist/                # 本地打包输出（不入库）

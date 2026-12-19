@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>WheelSeek — 把滚轮，交给时间。</title>
+    <meta
+      name="description"
+      content="WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：向下快进、向上快退，可按秒或按帧设置步长。"
+    />
+    <meta name="theme-color" content="#f4f0e7" />
+    <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WheelSeek" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="WheelSeek — 把滚轮，交给时间。" />
+    <meta
+      property="og:description"
+      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。"
+    />
+    <meta property="og:url" content="https://zta-misaki.github.io/WheelSeek/" />
+    <meta property="og:image" content="https://zta-misaki.github.io/WheelSeek/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WheelSeek：把滚轮，交给时间。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WheelSeek — 把滚轮，交给时间。" />
+    <meta
+      name="twitter:description"
+      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。"
+    />
+    <meta name="twitter:image" content="https://zta-misaki.github.io/WheelSeek/og-card.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "WheelSeek",
+        "url": "https://zta-misaki.github.io/WheelSeek/",
+        "sameAs": "https://github.com/ZTA-misaki/WheelSeek",
+        "description": "WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：向下快进、向上快退，可按秒或按帧设置步长。",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome 114+",
+        "softwareVersion": "1.0.0",
+        "downloadUrl": "https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip",
+        "codeRepository": "https://github.com/ZTA-misaki/WheelSeek",
+        "license": "https://github.com/ZTA-misaki/WheelSeek/blob/main/LICENSE",
+        "screenshot": "https://zta-misaki.github.io/WheelSeek/popup-light.png",
+        "inLanguage": "zh-CN",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("wheelseek-theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m0 0-6-6m6 6 6-6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7M12 5l7 7-7 7" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 6.2 4.8 12l6.2 5.8V6.2Zm8 0L12.8 12l6.2 5.8V6.2Z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M13 6.2 19.2 12 13 17.8V6.2Zm-8 0L11.2 12 5 17.8V6.2Z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7" /></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="5" /><path d="M12 6.5V10" /></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5" /></symbol>
+      <symbol id="i-pause-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 8.5v7m5-7v7" /></symbol>
+      <symbol id="i-toast" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="3.5" /><path d="M7 11h6M7 14h3" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .31.21.66.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="WheelSeek 首页">
+          <img class="brand-mark" src="icon-512.png" width="32" height="32" alt="" />
+          <span class="brand-name">WheelSeek</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#features">功能</a>
+          <a href="#interface">界面</a>
+          <a href="#install">安装</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="切换为暗色主题" title="切换主题" data-theme-toggle>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a
+            class="button button--primary button--small"
+            href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+          >
+            下载
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Manifest V3 · Chrome 扩展</p>
+            <h1 id="hero-title">
+              <span class="hero-line">把滚轮，</span>
+              <span class="hero-line">交给<em>时间</em>。</span>
+            </h1>
+            <p class="hero-lede">
+              只在视频画面上接管你的滚轮。向下滚动快进，向上滚动快退——每次 5 秒，或者精确到一帧。
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button button--primary button--large"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+                下载 v1.0.0
+              </a>
+              <a
+                class="button button--ghost button--large"
+                href="https://github.com/ZTA-misaki/WheelSeek"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                在 GitHub 查看
+              </a>
+            </div>
+            <ul class="hero-meta" aria-label="产品信息">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Chrome 114+</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>约 300 KB</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>MIT 开源</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>无网络请求</li>
+            </ul>
+          </div>
+
+          <div class="hero-demo">
+            <div class="demo-window">
+              <div class="demo-window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="demo-bar-title">WheelSeek · player preview</span>
+                <span class="demo-mode"><i></i>LIVE DEMO</span>
+              </div>
+              <div
+                class="demo-player"
+                data-demo-player
+                tabindex="0"
+                role="group"
+                aria-label="交互演示：在这个播放器画面上滚动鼠标滚轮可快进快退，每次 5 秒。也可以使用播放器下方的按钮与进度条。"
+                aria-describedby="demo-hint"
+              >
+                <div class="demo-screen">
+                  <svg class="demo-art" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="demo-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#07141c" />
+                        <stop offset="0.5" stop-color="#1a2e38" />
+                        <stop offset="0.8" stop-color="#8d5b51" />
+                        <stop offset="1" stop-color="#e99a6a" />
+                      </linearGradient>
+                      <radialGradient id="demo-halo" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#ffd59e" stop-opacity="0.5" />
+                        <stop offset="0.42" stop-color="#ff9664" stop-opacity="0.17" />
+                        <stop offset="1" stop-color="#ff9664" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="demo-sun" x1="0" y1="0" x2="0.8" y2="1">
+                        <stop offset="0" stop-color="#fff0c9" />
+                        <stop offset="0.52" stop-color="#ffc489" />
+                        <stop offset="1" stop-color="#ff8458" />
+                      </linearGradient>
+                      <linearGradient id="demo-ridge-far" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#3a464c" />
+                        <stop offset="1" stop-color="#1e2b33" />
+                      </linearGradient>
+                      <linearGradient id="demo-ridge-mid" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#1a282f" />
+                        <stop offset="1" stop-color="#0d171d" />
+                      </linearGradient>
+                      <linearGradient id="demo-ridge-near" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#091218" />
+                        <stop offset="1" stop-color="#05090c" />
+                      </linearGradient>
+                      <linearGradient id="demo-water" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#bd765f" stop-opacity="0.52" />
+                        <stop offset="0.45" stop-color="#443d41" stop-opacity="0.22" />
+                        <stop offset="1" stop-color="#071117" stop-opacity="0" />
+                      </linearGradient>
+                      <filter id="demo-blur" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="15" />
+                      </filter>
+                    </defs>
+
+                    <rect width="800" height="450" fill="url(#demo-sky)" />
+                    <g fill="#f8e7c8" opacity="0.55">
+                      <circle cx="74" cy="78" r="1.2" /><circle cx="148" cy="136" r="1" /><circle cx="226" cy="64" r="1.5" />
+                      <circle cx="300" cy="118" r="1" /><circle cx="368" cy="52" r="1.3" /><circle cx="455" cy="104" r="1" />
+                      <circle cx="652" cy="70" r="1.2" /><circle cx="725" cy="124" r="1.6" /><circle cx="764" cy="56" r="1" />
+                      <circle cx="114" cy="186" r="0.9" /><circle cx="700" cy="182" r="1" /><circle cx="604" cy="44" r="0.9" />
+                    </g>
+                    <g class="demo-birds" fill="none" stroke="#0a161d" stroke-width="2.1" stroke-linecap="round">
+                      <path d="M640 126c6-6 12-6 18 0 6-6 12-6 18 0" />
+                      <path d="M690 102c4-4 8-4 12 0 4-4 8-4 12 0" />
+                      <path d="M615 88c3-3 7-3 10 0 3-3 7-3 10 0" />
+                    </g>
+                    <g class="demo-sunrise">
+                      <circle cx="548" cy="206" r="182" fill="url(#demo-halo)" filter="url(#demo-blur)" />
+                      <circle cx="548" cy="212" r="95" fill="url(#demo-halo)" />
+                      <circle class="demo-sun" cx="548" cy="214" r="58" fill="url(#demo-sun)" />
+                      <circle cx="548" cy="214" r="67" fill="none" stroke="#ffd4a5" stroke-opacity="0.18" />
+                    </g>
+                    <path d="M0 334 74 300l70 18 84-42 66 30 74-14 95 34 84-50 72 30 67-15 74 28 30-14v75H0Z" fill="url(#demo-ridge-far)" />
+                    <path d="M0 360c88-16 132-45 212-38 67 6 113 38 191 27 84-13 104-52 187-43 84 9 111 48 210 31v69H0Z" fill="url(#demo-ridge-mid)" />
+                    <rect x="0" y="371" width="800" height="79" fill="url(#demo-water)" />
+                    <g fill="none" stroke="#ffd2a1" stroke-linecap="round" opacity="0.21">
+                      <path d="M486 390h124M506 401h86M538 412h26M465 382h145" stroke-width="1.5" />
+                      <path d="M129 396h72M177 408h98M238 419h44" stroke-width="1" />
+                    </g>
+                    <path d="M0 406c64-22 109-14 160 4 50 17 100 18 155 5 67-16 117-26 169-7 49 18 87 8 131-5 64-19 114-5 185 13v34H0Z" fill="url(#demo-ridge-near)" />
+                    <g fill="#04080b">
+                      <path d="m70 403 11-52 11 52h-7l8 32H69l8-32Z" />
+                      <path d="m105 411 7-32 8 32h-5l5 20h-15l5-20Z" />
+                      <path d="m727 412 8-36 9 36h-6l6 22h-17l6-22Z" />
+                    </g>
+                    <g class="demo-fireflies" fill="#ffd197">
+                      <circle cx="286" cy="348" r="2" /><circle cx="315" cy="368" r="1.3" /><circle cx="387" cy="343" r="1.6" />
+                      <circle cx="426" cy="362" r="1.1" /><circle cx="723" cy="360" r="1.5" />
+                    </g>
+                  </svg>
+                  <div class="demo-screen-shade" aria-hidden="true"></div>
+                  <div class="demo-topline" aria-hidden="true">
+                    <span>FIELD NOTES · 01</span>
+                    <span class="demo-sound">STEREO · 24 FPS</span>
+                  </div>
+                  <div class="scene-caption" aria-hidden="true">
+                    <span>01 / 日落以后</span>
+                    <strong>夜航</strong>
+                  </div>
+                  <div class="scroll-cue" data-demo-scroll-cue aria-hidden="true">
+                    <svg class="icon"><use href="#i-mouse"></use></svg>
+                    <span>SCROLL</span>
+                  </div>
+                  <div class="demo-toast" data-demo-toast role="status" aria-live="polite">
+                    <span class="demo-toast-icon" aria-hidden="true"><svg class="icon"><use href="#i-chevrons"></use></svg></span>
+                    <span class="demo-toast-copy">
+                      <strong data-demo-toast-title>快进 5 秒</strong>
+                      <span data-demo-toast-time>00:12 / 00:52</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="demo-controls">
+                  <button class="demo-control" type="button" data-demo-step="-1" aria-label="快退 5 秒（演示）">
+                    <svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>
+                  </button>
+                  <button class="demo-control demo-control-play" type="button" data-demo-play aria-label="播放演示" data-playing="false">
+                    <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+                    <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+                  </button>
+                  <button class="demo-control" type="button" data-demo-step="1" aria-label="快进 5 秒（演示）">
+                    <svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg>
+                  </button>
+                  <span class="demo-clock" aria-hidden="true">
+                    <span data-demo-time>00:12</span><small>/ 00:52</small>
+                  </span>
+                  <input
+                    class="demo-range"
+                    type="range"
+                    min="0"
+                    max="52.2"
+                    step="0.01"
+                    value="12"
+                    aria-label="演示视频进度"
+                    data-demo-range
+                  />
+                </div>
+              </div>
+            </div>
+            <p class="demo-hint" id="demo-hint">
+              <span class="hint-desktop">
+                <span class="hint-mouse" aria-hidden="true"><svg class="icon"><use href="#i-mouse"></use></svg></span>
+                在画面上<strong>滚动滚轮</strong> · 每次 5 秒 · 也可聚焦后按 <kbd>↑</kbd> <kbd>↓</kbd>
+              </span>
+              <span class="hint-touch">拖动进度条，或用两侧按钮步进 · 每次 5 秒</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="wrap proof-strip" aria-label="关键数据">
+          <div class="proof-item">
+            <span class="proof-value">5<small>s</small></span>
+            <span class="proof-label">默认每次快进</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">0.1–600<small>s</small></span>
+            <span class="proof-label">按秒自由设置</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">1<small>frame</small></span>
+            <span class="proof-label">最小步长，逐帧查看</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">0<small>requests</small></span>
+            <span class="proof-label">不联网，不收集数据</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <header class="section-heading">
+            <p class="eyebrow">Small details</p>
+            <h2 id="features-title">它有分寸，也有精度。</h2>
+            <p>WheelSeek 不抢页面的滚轮，也不替你猜。步长、方向、触发方式，都交给你决定。</p>
+          </header>
+
+          <div class="bento">
+            <article class="feature-card feature-card--scope">
+              <div class="feature-art scope-art" aria-hidden="true">
+                <div class="scope-stage">
+                  <div class="scope-video">
+                    <span class="scope-play"><svg class="icon"><use href="#i-play"></use></svg></span>
+                    <span class="scope-mark">00:12</span>
+                  </div>
+                  <div class="scope-pointer"><span></span></div>
+                  <div class="scope-scroll"><span></span><span></span><span></span></div>
+                </div>
+                <div class="scope-legend">
+                  <span><i class="legend-dot legend-dot--on"></i>画面内：接管</span>
+                  <span><i class="legend-dot"></i>画面外：原生滚动</span>
+                </div>
+              </div>
+              <div class="feature-copy">
+                <span class="feature-index">01</span>
+                <h3>只在该出现时出现</h3>
+                <p>指针落在视频画面里，或视频处于全屏——WheelSeek 才会接过滚轮。其余地方，页面照常滚动。</p>
+              </div>
+            </article>
+
+            <article class="feature-card feature-card--steps">
+              <div class="feature-art steps-art" aria-hidden="true">
+                <div class="steps-value"><strong>5</strong><span>秒</span></div>
+                <span class="steps-or">或</span>
+                <div class="steps-value steps-value--alt"><strong>1</strong><span>帧</span></div>
+                <span class="steps-tag">presets</span>
+              </div>
+              <div class="feature-copy">
+                <span class="feature-index">02</span>
+                <h3>按秒，或按帧</h3>
+                <p>从 0.1 秒到 600 秒，或 1 帧到 600 帧。常用值一键直达，两种单位各自记住自己的节奏。</p>
+              </div>
+            </article>
+
+            <article class="feature-card feature-card--frames">
+              <div class="feature-art timeline-art" aria-hidden="true">
+                <div class="timeline-label"><span>frame timeline</span><span>24 fps</span></div>
+                <div class="timeline-track"><span class="timeline-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+                <div class="timeline-pts"><span>10.000</span><span>10.042</span><span>10.083</span></div>
+              </div>
+              <div class="feature-copy">
+                <span class="feature-index">03</span>
+                <h3>每一帧，都算数</h3>
+                <p>播放时自动学习真实帧率，再以画面实际呈现的帧时间戳定位目标帧。需要时，也可以手动指定帧率。</p>
+              </div>
+            </article>
+          </div>
+
+          <ul class="feature-list" aria-label="更多细节">
+            <li>
+              <span class="feature-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-fullscreen"></use></svg></span>
+              <div><h3>全屏也顺手</h3><p>容器全屏、原生 <code>&lt;video&gt;</code> 全屏，连视频外的留白区也接管。</p></div>
+            </li>
+            <li>
+              <span class="feature-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pause-circle"></use></svg></span>
+              <div><h3>自动暂停</h3><p>逐帧查看时停住画面，不让时间在指缝里溜走。</p></div>
+            </li>
+            <li>
+              <span class="feature-list-icon feature-list-keys" aria-hidden="true"><kbd>Alt</kbd><kbd>Shift</kbd></span>
+              <div><h3>前置按键触发</h3><p>不想影响默认滚轮时，给快进加一个前置按键。</p></div>
+            </li>
+            <li>
+              <span class="feature-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-toast"></use></svg></span>
+              <div><h3>安静地提示</h3><p>在视频上方短暂告诉你，刚才快进或后退了多少。</p></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="showcase" id="interface" aria-labelledby="interface-title">
+        <div class="showcase-glow" aria-hidden="true"></div>
+        <div class="wrap showcase-grid">
+          <div class="showcase-copy">
+            <p class="eyebrow eyebrow--light">The popup</p>
+            <h2 id="interface-title">设置，<br />就在指尖。</h2>
+            <p class="showcase-lede">
+              一个 384 像素宽的小弹窗，没有二级菜单，也没有“保存”按钮。修改即时生效，并保存在 Chrome 同步里。
+            </p>
+            <ul class="showcase-list">
+              <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>按秒 / 按帧 两套步长，各自记忆</li>
+              <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>方向、触发键、暂停与提示，都能关掉</li>
+              <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>常用步长一键切换，也可直接输入</li>
+              <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>明暗两套主题，跟随系统</li>
+            </ul>
+            <a class="text-link text-link--light" href="https://github.com/ZTA-misaki/WheelSeek/blob/main/README.md">
+              阅读完整使用说明
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="popup-column">
+            <div class="popup-switch" role="group" aria-label="切换弹窗预览主题">
+              <button type="button" data-popup-theme="light" aria-pressed="true">明亮</button>
+              <button type="button" data-popup-theme="dark" aria-pressed="false">暗色</button>
+            </div>
+            <figure class="popup-figure">
+              <div class="popup-browser">
+                <div class="popup-browser-bar" aria-hidden="true">
+                  <span class="window-dots window-dots--dark"><i></i><i></i><i></i></span>
+                  <span>WheelSeek — 设置</span>
+                  <span class="popup-browser-ext">POPUP</span>
+                </div>
+                <img
+                  class="popup-shot"
+                  data-popup-shot="light"
+                  src="popup-light.png"
+                  width="384"
+                  height="526"
+                  alt="WheelSeek 设置弹窗的明亮主题：按秒步进，单次 5 秒"
+                  decoding="async"
+                />
+                <img
+                  class="popup-shot"
+                  data-popup-shot="dark"
+                  src="popup-dark.png"
+                  width="384"
+                  height="580"
+                  alt="WheelSeek 设置弹窗的暗色主题：按帧步进，单次 1 帧"
+                  decoding="async"
+                  hidden
+                />
+              </div>
+              <figcaption>明暗两套界面，跟随系统自动切换。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section install" id="install" aria-labelledby="install-title">
+        <div class="wrap">
+          <header class="section-heading section-heading--center">
+            <p class="eyebrow">Get started</p>
+            <h2 id="install-title">三步，装好。</h2>
+            <p>无需编译，也不用等商店审核。发布包就是一份可以直接加载的 Chrome 扩展。</p>
+          </header>
+
+          <ol class="install-steps">
+            <li class="install-step">
+              <span class="install-num">01</span>
+              <h3>下载并解压</h3>
+              <p>下载 <code>WheelSeek-1.0.0.zip</code>，解压到一个固定目录。解压后应直接看到 <code>manifest.json</code>。</p>
+            </li>
+            <li class="install-step">
+              <span class="install-num">02</span>
+              <h3>打开扩展页面</h3>
+              <p>在地址栏打开 <code>chrome://extensions</code>，开启右上角的<strong>开发者模式</strong>。</p>
+            </li>
+            <li class="install-step">
+              <span class="install-num">03</span>
+              <h3>加载并刷新</h3>
+              <p>点击<strong>加载已解压的扩展程序</strong>，选择刚解压的目录。固定图标后，刷新已经打开的视频页面。</p>
+            </li>
+          </ol>
+
+          <div class="download-panel">
+            <div class="download-copy">
+              <p class="eyebrow">Ready when you are</p>
+              <h3>把下一格滚轮，<br />留给视频。</h3>
+              <p>Chrome 114+ · 约 300 KB · 免费开源</p>
+            </div>
+            <div class="download-actions">
+              <a
+                class="button button--primary button--large"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+                下载 v1.0.0
+              </a>
+              <a
+                class="button button--ghost button--large"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                查看 Release
+              </a>
+            </div>
+          </div>
+
+          <div class="permission-note">
+            <span class="permission-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-mouse"></use></svg>
+            </span>
+            <p>
+              <strong>为什么安装时会提示“读取和更改所有网站上的数据”？</strong>
+              因为 WheelSeek 需要在任意视频网页上判断，指针是否位于视频画面。它没有网络请求、统计或账号系统，只把设置保存在 Chrome 的扩展存储里。
+            </p>
+          </div>
+
+          <div class="faq" aria-labelledby="faq-title">
+            <div class="faq-intro">
+              <p class="eyebrow">FAQ</p>
+              <h2 id="faq-title">还有几件<br />小事。</h2>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>它会影响页面的普通滚动吗？</summary>
+                <p>不会。指针不在视频画面上、视频也没有全屏时，WheelSeek 完全不拦截滚轮。离开视频，页面就恢复原样。Ctrl / ⌘ + 滚轮也始终不会被接管。</p>
+              </details>
+              <details>
+                <summary>为什么有时按帧步进，画面像没有变化？</summary>
+                <p>自动帧率需要先从播放或几次步进中学习真实帧率。对于帧率敏感或可变帧率的视频，在弹窗里手动指定帧率会更稳。到达结尾或可寻址范围尽头时，也会停在边界。</p>
+              </details>
+              <details>
+                <summary>支持哪些视频？</summary>
+                <p>任何使用 HTML5 <code>&lt;video&gt;</code>、并允许改变播放位置的网页视频，包括 iframe 里的视频。Canvas 自绘或拒绝寻址的自定义播放器无法控制。</p>
+              </details>
+              <details>
+                <summary>会上传我的观看数据吗？</summary>
+                <p>不会。没有网络请求、统计或账号。设置保存在 Chrome 扩展存储中；如果开启 Chrome 同步，设置会跟随浏览器同步。</p>
+              </details>
+              <details>
+                <summary>安装之后没有反应？</summary>
+                <p>先刷新已经打开的视频页面，再确认弹窗总开关、“触发按键”和指针位置。Chrome 内置页面与扩展商店页面无法注入。也可以在项目仓库的 Issues 里反馈。</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#top" aria-label="WheelSeek 首页">
+            <img class="brand-mark" src="icon-512.png" width="32" height="32" alt="" loading="lazy" />
+            <span class="brand-name">WheelSeek</span>
+          </a>
+          <p>把滚轮，交给时间。<br />一个安静、克制的小工具。</p>
+        </div>
+        <div class="footer-col">
+          <span class="footer-title">项目</span>
+          <a href="https://github.com/ZTA-misaki/WheelSeek" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ZTA-misaki/WheelSeek/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/ZTA-misaki/WheelSeek/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-title">文档</span>
+          <a href="https://github.com/ZTA-misaki/WheelSeek/blob/main/README.md" target="_blank" rel="noopener noreferrer">使用说明</a>
+          <a href="https://github.com/ZTA-misaki/WheelSeek/blob/main/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">开发与测试</a>
+          <a href="https://github.com/ZTA-misaki/WheelSeek/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+        <div class="footer-col footer-col--note">
+          <span class="footer-title">本站</span>
+          <span>GitHub Pages 托管</span>
+          <span>无 Cookie · 无分析</span>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 WheelSeek contributors</span>
+        <span class="footer-made">Made with restraint. <span aria-hidden="true">↗</span></span>
+      </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+  </body>
+</html>

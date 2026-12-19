@@ -27,6 +27,7 @@ CORE_FILES = [
     "popup.css",
     "popup.js",
     "README.md",
+    "README.en.md",
     "DEVELOPMENT.md",
     "THIRD_PARTY_NOTICES.md",
     "LICENSE",

@@ -8,7 +8,13 @@
 
 <https://zta-misaki.github.io/WheelSeek/>
 
-它是零依赖的静态站点，只有 `index.html`、`site.css`、`site.js`、`favicon.svg`、`og-card.png` 和既有的截图 / 图标。页面包含可交互的模拟播放器（滚轮与方向键都可在演示区域内步进 5 秒）、弹窗明暗预览和主题切换；没有外部字体、第三方脚本或分析工具，主题偏好只写入 `localStorage`。
+它是零依赖的静态站点，由 `index.html`、`site.css`、`site.js`、`favicon.svg`、`og-card.png` 和既有的截图 / 图标组成。页面包含可交互的模拟播放器（滚轮与方向键都可在演示区域内步进 5 秒）、弹窗明暗预览和主题切换；没有外部字体、第三方脚本或分析工具，主题偏好只写入 `localStorage`。
+
+站点还包括：
+
+- `try.html`：在真实 HTML5 视频上测试扩展的试用页（示例片段为 CC BY 3.0 的 Sintel trailer）；
+- `privacy.html`：面向商店审核与用户的隐私说明；
+- `media/sintel-trailer.mp4`：试用页视频，不进入扩展 ZIP。
 
 本地预览：
 
@@ -74,6 +80,8 @@ E2E 会：
 | `tools/generate_icons.py` | 从代码绘制图标 |
 | `tools/package.py` | 生成干净发布目录、zip 和 SHA-256 校验文件 |
 | `docs/index.html` / `site.css` / `site.js` | 简洁的官网、交互演示、主题与设置预览 |
+| `docs/try.html` / `docs/privacy.html` | 真实视频试用页、隐私说明 |
+| `store/` | Microsoft Edge Add-ons 上架素材、商店文案与提交流程 |
 
 ## 设置模型
 

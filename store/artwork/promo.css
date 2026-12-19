@@ -1,0 +1,227 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0b1014;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.promo {
+  --serif: "Iowan Old Style", "New York", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff8ee;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(255, 219, 180, 0.3), transparent 37%),
+    linear-gradient(137deg, #ff7652 0%, #ff5436 56%, #ef3e27 100%);
+}
+
+.promo + .promo {
+  margin-top: 0;
+}
+
+.promo-small {
+  width: 440px;
+  height: 280px;
+  padding: 29px 30px;
+}
+
+.promo-glow {
+  position: absolute;
+  z-index: -1;
+  top: -140px;
+  right: -95px;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.045), 0 0 0 62px rgba(255, 255, 255, 0.03);
+}
+
+.promo-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #1a100c;
+  box-shadow: 0 12px 25px -10px rgba(69, 19, 8, 0.55);
+}
+
+.promo-mark svg {
+  width: 34px;
+  height: 34px;
+}
+
+.promo-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  opacity: 0.76;
+}
+
+.promo-small .promo-kicker {
+  position: absolute;
+  top: 36px;
+  right: 30px;
+  text-align: right;
+}
+
+.promo-small h1 {
+  margin: 28px 0 0;
+  font-size: 49px;
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.promo-tag {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.promo-wide {
+  width: 1400px;
+  height: 560px;
+  padding: 52px 64px;
+}
+
+.wide-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+}
+
+.wide-brand img {
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px -5px rgba(69, 19, 8, 0.48);
+}
+
+.wide-copy {
+  position: absolute;
+  top: 143px;
+  left: 64px;
+  width: 650px;
+}
+
+.wide-copy h1 {
+  margin: 16px 0 0;
+  font-size: 83px;
+  font-weight: 740;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.wide-copy h1 span {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.wide-tag {
+  margin: 23px 0 0;
+  font-size: 21px;
+  line-height: 1.65;
+  opacity: 0.84;
+}
+
+.wide-art {
+  position: absolute;
+  top: 95px;
+  right: 66px;
+  width: 520px;
+  height: 440px;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.ring-one {
+  top: 0;
+  right: 42px;
+  width: 360px;
+  height: 360px;
+}
+
+.ring-two {
+  top: 39px;
+  right: 81px;
+  width: 282px;
+  height: 282px;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.wheel {
+  position: absolute;
+  top: 103px;
+  right: 140px;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 198px;
+  border: 2px solid rgba(255, 255, 255, 0.67);
+  border-radius: 80px;
+  background: rgba(71, 20, 9, 0.32);
+  box-shadow: 0 26px 45px -20px rgba(68, 18, 8, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.wheel-notch {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 2px;
+  height: 29px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.76);
+  transform: translateX(-50%);
+}
+
+.wheel svg {
+  width: 83px;
+  height: 83px;
+  margin-top: 16px;
+}
+
+.wheel-label {
+  position: absolute;
+  right: 203px;
+  bottom: 85px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  opacity: 0.64;
+  transform: rotate(-90deg);
+}

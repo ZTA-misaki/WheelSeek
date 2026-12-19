@@ -35,6 +35,8 @@ Manifest V3 · Chrome 114+ · v1.0.0
 
 也可以把本仓库中的 `WheelSeek` 源码目录直接作为“已解压的扩展程序”加载。需要 Chrome **114 或更新版本**。
 
+安装完成后，可以先在 [在线试用页](https://zta-misaki.github.io/WheelSeek/try.html) 用一段真实 HTML5 视频确认效果。
+
 ### 本地视频文件
 
 如果要控制 `file://` 打开的视频，请在 `chrome://extensions` 的 WheelSeek 详情页打开 **允许访问文件网址**（Allow access to file URLs）。
@@ -126,6 +128,7 @@ WheelSeek/
 ├── popup.html/css/js    # 设置弹窗
 ├── icons/               # 16 / 32 / 48 / 128 图标
 ├── docs/                # GitHub Pages 官网、界面截图与图标
+├── store/               # Microsoft Edge Add-ons 上架素材与填写稿
 ├── tests/               # 单元测试、E2E、测试页与视频
 ├── tools/               # 图标生成与打包脚本
 ├── dist/                # 本地打包输出（不入库）

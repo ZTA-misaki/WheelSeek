@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>在线试用 — WheelSeek</title>
+    <meta name="description" content="在真实 HTML5 视频上试用 WheelSeek：安装扩展后，把指针放在视频上滚动滚轮即可快进或快退。" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("wheelseek-theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z" /></symbol>
+    </svg>
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="WheelSeek 首页">
+          <img class="brand-mark" src="icon-512.png" width="32" height="32" alt="" />
+          <span class="brand-name">WheelSeek</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="./#features">功能</a>
+          <a href="./#interface">界面</a>
+          <a href="try.html" aria-current="page">试用</a>
+          <a href="./#install">安装</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="切换为暗色主题" title="切换主题" data-theme-toggle>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a class="button button--primary button--small" href="./#install">安装</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap try-main" id="main">
+      <header class="try-intro">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Live test</p>
+        <h1>在视频上，<br />滚一格。</h1>
+        <p class="try-lede">
+          已安装 WheelSeek？把指针放到下面的画面上：向下滚动快进，向上滚动快退。还没有安装的话，先看
+          <a class="inline-link" href="./#install">安装步骤</a>。
+        </p>
+      </header>
+
+      <div class="try-layout">
+        <section class="try-player-card" aria-label="视频试用区">
+          <div class="try-card-bar" aria-hidden="true">
+            <span class="window-dots window-dots--dark"><i></i><i></i><i></i></span>
+            <span>WHEELSEEK · LIVE TEST</span>
+            <span>HTML5 &lt;video&gt;</span>
+          </div>
+          <div class="try-video-wrap">
+            <video
+              id="tryVideo"
+              data-try-video
+              controls
+              muted
+              preload="metadata"
+              playsinline
+              width="960"
+              height="540"
+              src="media/sintel-trailer.mp4"
+            ></video>
+          </div>
+          <div class="try-readout" aria-live="off">
+            <span class="try-state" data-try-state>读取中</span>
+            <span>当前 <strong data-try-time>00:00.000</strong> / <span data-try-duration>00:52.208</span></span>
+            <span class="try-readout-hint">指针在画面上滚动 · 默认每次 5 秒</span>
+          </div>
+        </section>
+
+        <aside class="try-side" aria-label="测试提示">
+          <div class="try-note">
+            <span class="try-num">01</span>
+            <h2>确认指针在画面内</h2>
+            <p>把鼠标放到视频画面上再滚动。指针移到播放器外、页面空白或侧栏时，滚轮应恢复为普通页面滚动。</p>
+          </div>
+          <div class="try-note">
+            <span class="try-num">02</span>
+            <h2>看一眼时间读数</h2>
+            <p>向下滚一次，默认快进 5 秒；向上滚一次，快退 5 秒。上方的提示会短暂出现，下方读数同步变化。</p>
+          </div>
+          <div class="try-note">
+            <span class="try-num">03</span>
+            <h2>去弹窗里换单位</h2>
+            <p>点击工具栏的 WheelSeek 图标，可以切换到“按帧”并设置步长；按帧模式默认会在步进时暂停视频。</p>
+          </div>
+          <p class="try-credit">
+            示例片段：<a href="https://durian.blender.org/" target="_blank" rel="noopener noreferrer">Sintel</a> trailer · © Blender Foundation · CC BY 3.0
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--compact">
+      <div class="wrap footer-bottom">
+        <span>© 2026 WheelSeek contributors · MIT License</span>
+        <span><a href="./">首页</a> · <a href="privacy.html">隐私说明</a> · <a href="https://github.com/ZTA-misaki/WheelSeek">GitHub</a></span>
+      </div>
+    </footer>
+    <script src="site.js" defer></script>
+  </body>
+</html>

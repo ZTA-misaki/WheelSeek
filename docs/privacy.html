@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>隐私说明 — WheelSeek</title>
+    <meta name="description" content="WheelSeek 隐私说明：不收集、不上传、不出售个人数据；仅在本地处理视频位置与滚轮操作。" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("wheelseek-theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z" /></symbol>
+    </svg>
+    <header class="site-header is-scrolled" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="WheelSeek 首页">
+          <img class="brand-mark" src="icon-512.png" width="32" height="32" alt="" />
+          <span class="brand-name">WheelSeek</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="./#features">功能</a>
+          <a href="./#interface">界面</a>
+          <a href="try.html">试用</a>
+          <a href="./#install">安装</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="切换为暗色主题" title="切换主题" data-theme-toggle>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a class="button button--ghost button--small" href="./">返回首页</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap legal-main" id="main">
+      <header class="legal-head">
+        <p class="eyebrow">Privacy</p>
+        <h1>隐私说明</h1>
+        <p class="legal-lede">
+          简短版本：WheelSeek 不收集、不上传、不出售你的个人数据。滚轮操作与视频时间，只在你自己的浏览器里本地处理。
+        </p>
+        <p class="legal-updated">生效日期：2026 年 12 月 20 日 · 适用于 WheelSeek 1.0.0</p>
+      </header>
+
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="本页目录">
+          <a href="#collection">我们不收集什么</a>
+          <a href="#local">扩展如何工作</a>
+          <a href="#storage">设置存储</a>
+          <a href="#permissions">权限</a>
+          <a href="#third-parties">第三方与远程代码</a>
+          <a href="#website">本网站</a>
+          <a href="#changes">变更与联系</a>
+        </nav>
+
+        <article class="legal-content">
+          <section id="collection">
+            <h2>我们不收集什么</h2>
+            <p>
+              WheelSeek 没有账号、统计、广告、分析工具或数据出售业务。扩展不会收集或向开发者发送你的姓名、邮箱、IP
+              地址、浏览历史、观看内容、视频画面、输入的文本、设备标识符或位置数据。
+            </p>
+            <p>
+              扩展不需要联网工作，也没有任何远程代码。它没有服务器，不会把你访问的网站或观看的视频上传到任何地方。
+            </p>
+          </section>
+
+          <section id="local">
+            <h2>扩展如何工作</h2>
+            <p>
+              当你把指针放在网页视频上滚动，或视频处于全屏时，WheelSeek 只在浏览器内部读取：视频元素的位置与显示尺寸、当前播放时间、时长与可寻址范围、浏览器提供的帧时间戳，以及这一次滚轮的滚动量与你的设置。
+            </p>
+            <p>
+              这些信息用于当场判断是否应当快进或快退，并写入视频的 <code>currentTime</code>。它们不会被持久化，也不会离开当前设备。指针不在视频画面上、视频也没有全屏时，WheelSeek 不会拦截滚轮。
+            </p>
+          </section>
+
+          <section id="storage">
+            <h2>设置存储</h2>
+            <p>
+              扩展使用浏览器的 <code>chrome.storage.sync</code> 保存你选择的设置：总开关、步进单位、秒数、帧数、帧率、方向、触发按键、按帧自动暂停与步进提示。启用浏览器同步时，这些设置会由你的浏览器账号同步；开发者无法查看它们。
+            </p>
+            <p>卸载扩展会移除扩展的本地数据；与浏览器账号关联的同步数据由浏览器管理。</p>
+          </section>
+
+          <section id="permissions">
+            <h2>权限</h2>
+            <ul>
+              <li><strong>storage：</strong>保存并同步上面列出的设置。</li>
+              <li>
+                <strong>网站访问（内容脚本）：</strong>为了让扩展在你访问的任意网页上判断指针是否命中视频，内容脚本会在页面内本地运行。它不会向开发者或其他服务器传输网页内容；未在视频区域或视频全屏状态下，不会处理滚轮。
+              </li>
+            </ul>
+            <p>按下 <code>Ctrl</code> 或 <code>⌘</code> 的滚轮始终交给浏览器处理，不会用于快进或快退。</p>
+          </section>
+
+          <section id="third-parties">
+            <h2>第三方与远程代码</h2>
+            <p>
+              扩展内没有第三方脚本、远程字体、分析 SDK、广告或跟踪像素，也不会加载或执行任何远程代码。设置只保存在浏览器扩展存储中。
+            </p>
+          </section>
+
+          <section id="website">
+            <h2>本网站</h2>
+            <p>
+              本网站是托管在 GitHub Pages 上的静态页面。网站自身不设置 Cookie，也不使用访问统计或广告。主题偏好只写入浏览器的 <code>localStorage</code>，用于记住你选择明亮还是暗色外观。托管平台可能按照其自身政策处理基础访问日志，这些日志不会由 WheelSeek 开发者收集或分析。
+            </p>
+          </section>
+
+          <section id="changes">
+            <h2>变更与联系</h2>
+            <p>
+              如果扩展的数据处理方式发生变化，我们会更新本页面并修改生效日期。问题、建议或隐私方面的疑问，可以通过
+              <a class="inline-link" href="https://github.com/ZTA-misaki/WheelSeek/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+              联系。
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <div class="legal-return">
+        <a class="button button--primary" href="./">返回 WheelSeek 首页</a>
+        <a class="button button--ghost" href="https://github.com/ZTA-misaki/WheelSeek/blob/main/README.md" target="_blank" rel="noopener noreferrer">查看使用说明</a>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--compact">
+      <div class="wrap footer-bottom">
+        <span>© 2026 WheelSeek contributors · MIT License</span>
+        <span><a href="./">首页</a> · <a href="try.html">试用</a> · <a href="https://github.com/ZTA-misaki/WheelSeek">GitHub</a></span>
+      </div>
+    </footer>
+    <script src="site.js" defer></script>
+  </body>
+</html>

@@ -87,6 +87,33 @@
     syncHeader();
   }
 
+  const tryVideo = document.querySelector("[data-try-video]");
+  if (tryVideo) {
+    const timeLabel = document.querySelector("[data-try-time]");
+    const durationLabel = document.querySelector("[data-try-duration]");
+    const stateLabel = document.querySelector("[data-try-state]");
+    const formatTryTime = (value) => {
+      const safe = Number.isFinite(value) ? Math.max(0, value) : 0;
+      return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(Math.floor(safe % 60)).padStart(2, "0")}.${String(
+        Math.floor((safe % 1) * 1000),
+      ).padStart(3, "0")}`;
+    };
+    const paintTryVideo = () => {
+      if (timeLabel) timeLabel.textContent = formatTryTime(tryVideo.currentTime);
+      if (durationLabel) {
+        durationLabel.textContent = Number.isFinite(tryVideo.duration) ? formatTryTime(tryVideo.duration) : "直播";
+      }
+      if (stateLabel) {
+        stateLabel.textContent = tryVideo.ended ? "已结束" : tryVideo.paused ? "已暂停" : "播放中";
+        stateLabel.classList.toggle("is-playing", !tryVideo.paused && !tryVideo.ended);
+      }
+    };
+    for (const eventName of ["timeupdate", "seeked", "loadedmetadata", "durationchange", "play", "pause", "ended"]) {
+      tryVideo.addEventListener(eventName, paintTryVideo);
+    }
+    paintTryVideo();
+  }
+
   const player = document.querySelector("[data-demo-player]");
   if (!player) return;
 

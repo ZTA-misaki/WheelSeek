@@ -37,19 +37,22 @@
           <img class="brand-mark" src="icon-512.png" width="32" height="32" alt="" />
           <span class="brand-name">WheelSeek</span>
         </a>
-        <nav class="main-nav" aria-label="主导航">
+        <nav class="main-nav" id="site-nav" aria-label="主导航">
           <a href="./#features">功能</a>
           <a href="./#interface">界面</a>
           <a href="try.html">试用</a>
           <a href="./#install">安装</a>
         </nav>
         <div class="header-actions">
-          <a class="lang-link" href="en/privacy.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <a class="lang-link" href="en/privacy.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English">EN</a>
           <button class="theme-toggle" type="button" aria-label="切换为暗色主题" title="切换主题" data-theme-toggle>
             <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
             <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
           </button>
           <a class="button button--ghost button--small" href="./">返回首页</a>
+          <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
         </div>
       </div>
     </header>

@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://zta-misaki.github.io/WheelSeek/en/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/en/og-card-dark.png">
+      <img src="docs/en/og-card.png" alt="WheelSeek — Let the wheel move time." width="760">
+    </picture>
+  </a>
+</p>
+
 # WheelSeek · Scroll to seek
 
 Turn your mouse wheel into a timeline for web video. **Only when the pointer is over a video, or a video is fullscreen**, scroll down to fast-forward and up to rewind. Set each step in seconds or in frames.
@@ -6,11 +15,15 @@ Manifest V3 · Chrome 114+ · v1.0.0
 
 **Language:** English · [简体中文](README.md)
 
-**Website:** [zta-misaki.github.io/WheelSeek/en](https://zta-misaki.github.io/WheelSeek/en/) · **GitHub:** [ZTA-misaki/WheelSeek](https://github.com/ZTA-misaki/WheelSeek) · **Download:** [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · **Feedback:** [Issues](https://github.com/ZTA-misaki/WheelSeek/issues)
+[Website](https://zta-misaki.github.io/WheelSeek/en/) · [Live test](https://zta-misaki.github.io/WheelSeek/en/try.html) · [Download v1.0.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [Feedback](https://github.com/ZTA-misaki/WheelSeek/issues)
+
+## A look inside
 
 | Light theme (seconds) | Dark theme (frames) |
 | --- | --- |
 | ![WheelSeek popup, light theme, 5-second step](docs/popup-light.png) | ![WheelSeek popup, dark theme, frame stepping](docs/popup-dark.png) |
+
+> The popup interface shown is currently in Simplified Chinese.
 
 ## Features
 

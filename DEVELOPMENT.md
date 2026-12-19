@@ -8,13 +8,14 @@
 
 <https://zta-misaki.github.io/WheelSeek/>
 
-它是零依赖的静态站点，由 `index.html`、`site.css`、`site.js`、`favicon.svg`、`og-card.png` 和既有的截图 / 图标组成。页面包含可交互的模拟播放器（滚轮与方向键都可在演示区域内步进 5 秒）、弹窗明暗预览和主题切换；没有外部字体、第三方脚本或分析工具，主题偏好只写入 `localStorage`。
+它是零依赖的静态站点。中文页位于 `docs/`，英文页位于 `docs/en/`，两者共用 `site.css` / `site.js`，并通过页头的语言链接互相对应。页面包含可交互的模拟播放器（滚轮与方向键都可在演示区域内步进 5 秒）、弹窗明暗预览、主题切换和移动端可展开的导航菜单；没有外部字体、第三方脚本或分析工具，主题偏好只写入 `localStorage`。
 
 站点还包括：
 
 - `try.html`：在真实 HTML5 视频上测试扩展的试用页（示例片段为 CC BY 3.0 的 Sintel trailer）；
 - `privacy.html`：面向商店审核与用户的隐私说明；
-- `media/sintel-trailer.mp4`：试用页视频，不进入扩展 ZIP。
+- `media/sintel-trailer.mp4`：试用页视频，不进入扩展 ZIP；
+- `en/`：上述页面的英文版本及对应的 `og-card.png`、`og-card-dark.png`。
 
 本地预览：
 

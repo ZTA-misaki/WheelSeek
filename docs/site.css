@@ -446,6 +446,56 @@ html[data-theme="dark"] .theme-toggle .icon--moon {
   display: none;
 }
 
+/* Mobile navigation */
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 16px;
+}
+
+.menu-bars > span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: opacity 140ms ease, transform 160ms ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars > span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars > span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars > span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
 /* Hero */
 
 .hero {
@@ -2399,7 +2449,7 @@ html.lang-en .try-intro h1 {
 
 .try-credit {
   margin-top: 18px;
-  color: var(--muted-2);
+  color: var(--muted);
   font-size: 10.5px;
   line-height: 1.7;
 }
@@ -2665,6 +2715,49 @@ html.lang-en .try-intro h1 {
 @media (max-width: 760px) {
   .main-nav {
     display: none;
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 30px 55px -26px rgba(8, 10, 12, 0.55);
+  }
+
+  .site-header.is-menu-open .main-nav {
+    display: flex;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+
+  .main-nav a:hover,
+  .main-nav a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .main-nav a::after {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .header-actions .button--small {
+    display: none;
   }
 
   .header-actions {
@@ -2672,6 +2765,7 @@ html.lang-en .try-intro h1 {
   }
 
   .header-inner {
+    position: relative;
     height: 62px;
   }
 
@@ -2960,7 +3054,8 @@ html.lang-en .try-intro h1 {
     gap: 7px;
   }
 
-  .theme-toggle {
+  .theme-toggle,
+  .menu-toggle {
     width: 34px;
     height: 34px;
   }

@@ -37,19 +37,22 @@
           <img class="brand-mark" src="../icon-512.png" width="32" height="32" alt="" />
           <span class="brand-name">WheelSeek</span>
         </a>
-        <nav class="main-nav" aria-label="Primary navigation">
+        <nav class="main-nav" id="site-nav" aria-label="Primary navigation">
           <a href="./#features">Features</a>
           <a href="./#interface">Interface</a>
           <a href="try.html" aria-current="page">Try it</a>
           <a href="./#install">Install</a>
         </nav>
         <div class="header-actions">
-          <a class="lang-link" href="../try.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+          <a class="lang-link" href="../try.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文" title="切换到中文">中文</a>
           <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme" data-theme-toggle>
             <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
             <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
           </button>
           <a class="button button--primary button--small" href="./#install">Install</a>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
         </div>
       </div>
     </header>

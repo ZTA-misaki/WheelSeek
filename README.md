@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://zta-misaki.github.io/WheelSeek/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/og-card-dark.png">
+      <img src="docs/og-card.png" alt="WheelSeek — 把滚轮，交给时间。" width="760">
+    </picture>
+  </a>
+</p>
+
 # WheelSeek · 滚轮快进
 
 把鼠标滚轮变成网页视频的时间轴。**仅当指针位于视频播放区域，或视频处于全屏时**，向下滚动快进、向上滚动快退；单次步长可以按秒设置，也可以按帧设置。
@@ -6,7 +15,9 @@ Manifest V3 · Chrome 114+ · v1.0.0
 
 **语言：** 简体中文 · [English](README.en.md)
 
-**官网：** [zta-misaki.github.io/WheelSeek](https://zta-misaki.github.io/WheelSeek/) · **GitHub：** [ZTA-misaki/WheelSeek](https://github.com/ZTA-misaki/WheelSeek) · **下载：** [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · **反馈：** [Issues](https://github.com/ZTA-misaki/WheelSeek/issues)
+[官网](https://zta-misaki.github.io/WheelSeek/) · [在线试用](https://zta-misaki.github.io/WheelSeek/try.html) · [下载 v1.0.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [反馈](https://github.com/ZTA-misaki/WheelSeek/issues)
+
+## 界面预览
 
 | 明亮主题（按秒） | 暗色主题（按帧） |
 | --- | --- |
@@ -135,6 +146,7 @@ WheelSeek/
 ├── tools/               # 图标生成与打包脚本
 ├── dist/                # 本地打包输出（不入库）
 ├── README.md
+├── README.en.md
 ├── DEVELOPMENT.md
 ├── THIRD_PARTY_NOTICES.md
 └── LICENSE

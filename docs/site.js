@@ -14,6 +14,8 @@
         pauseDemo: "Pause demo",
         atEnd: "At the end",
         atStart: "At the start",
+        menuOpen: "Open menu",
+        menuClose: "Close menu",
         switchDark: "Switch to dark theme",
         switchLight: "Switch to light theme",
         step: (direction, seconds) => `${direction > 0 ? "Fast-forward" : "Rewind"} ${seconds}s`,
@@ -28,12 +30,14 @@
         pauseDemo: "暂停演示",
         atEnd: "已到结尾",
         atStart: "已到开头",
+        menuOpen: "打开菜单",
+        menuClose: "关闭菜单",
         switchDark: "切换为暗色主题",
         switchLight: "切换为明亮主题",
         step: (direction, seconds) => `${direction > 0 ? "快进" : "快退"} ${seconds} 秒`,
       };
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
   const previewButtons = [...document.querySelectorAll("[data-popup-theme]")];
   const previewShots = [...document.querySelectorAll("[data-popup-shot]")];
   let popupTheme = root.dataset.theme === "dark" ? "dark" : "light";
@@ -66,10 +70,10 @@
     const next = theme === "dark" ? "dark" : "light";
     root.dataset.theme = next;
     if (themeMeta) themeMeta.setAttribute("content", next === "dark" ? "#0b0f12" : "#f4f0e7");
-    if (themeToggle) {
+    for (const toggle of themeToggles) {
       const label = next === "dark" ? words.switchLight : words.switchDark;
-      themeToggle.setAttribute("aria-label", label);
-      themeToggle.setAttribute("title", label);
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
     }
     if (persist) {
       try {
@@ -93,8 +97,8 @@
   applyTheme(root.dataset.theme === "dark" ? "dark" : "light", { persist: false, syncPreview: false });
   setPopupTheme(popupTheme, false);
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
+  for (const toggle of themeToggles) {
+    toggle.addEventListener("click", () => {
       applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
     });
   }
@@ -115,6 +119,35 @@
     const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
     window.addEventListener("scroll", syncHeader, { passive: true });
     syncHeader();
+
+    const menuToggle = header.querySelector("[data-menu-toggle]");
+    const menu = menuToggle ? document.getElementById(menuToggle.getAttribute("aria-controls") || "") : null;
+    if (menuToggle && menu) {
+      const setMenu = (open) => {
+        header.classList.toggle("is-menu-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? words.menuClose : words.menuOpen);
+      };
+      menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (menuToggle.getAttribute("aria-expanded") === "true" && !header.contains(event.target)) setMenu(false);
+      });
+      const wideScreen = window.matchMedia("(min-width: 761px)");
+      const closeOnWide = (event) => {
+        if (event.matches) setMenu(false);
+      };
+      if (typeof wideScreen.addEventListener === "function") wideScreen.addEventListener("change", closeOnWide);
+      else if (typeof wideScreen.addListener === "function") wideScreen.addListener(closeOnWide);
+    }
   }
 
   const tryVideo = document.querySelector("[data-try-video]");

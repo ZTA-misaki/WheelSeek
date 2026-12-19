@@ -49,6 +49,7 @@ def collect_files() -> list[Path]:
     paths.extend(sorted((ROOT / "icons").glob("icon*.png")))
     paths.extend(sorted((ROOT / "_locales").glob("*/messages.json")))
     paths.extend(sorted((ROOT / "docs").glob("*.png")))
+    paths.extend(sorted((ROOT / "docs" / "en").glob("*.png")))
     missing = [str(path.relative_to(ROOT)) for path in paths if not path.is_file()]
     if missing:
         raise SystemExit(f"Missing required files: {', '.join(missing)}")

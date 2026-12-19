@@ -63,7 +63,7 @@ E2E 会：
 - 针对打包后的 `dist/WheelSeek-1.1.0/` 目录再跑一次 E2E，同样 **23 / 23** 通过，确认发布包不依赖 `tests/` 或 `tools/`；
 - 自动化测试没有在 Google Chrome 稳定版上单独跑过；扩展只使用 Chromium 标准 API。
 
-报告、界面截图在 `tests/artifacts/WheelSeek-e2e-report.json` 和 `docs/popup-{light,dark}.png`。失败时 `tests/artifacts/` 会保留页面与弹窗截图；`tests/artifacts/` 是临时排错文件，不参与打包，也不入库。
+报告、界面截图在 `tests/artifacts/WheelSeek-e2e-report.json`、`docs/popup-{light,dark}.png`（中文）和 `docs/en/popup-{light,dark}.png`（English）。失败时 `tests/artifacts/` 会保留页面与弹窗截图；`tests/artifacts/` 是临时排错文件，不参与打包，也不入库。
 
 > 无头 Chromium 的 Fullscreen API 需要真实的用户激活。E2E 先对测试页调用 `Page.bringToFront`（以及 `Emulation.setFocusEmulationEnabled`），再通过 CDP 对“进入全屏”/“视频全屏”按钮发送 `mousePressed` + `mouseReleased`。直接 `Runtime.evaluate(..., userGesture: true)` 在无头环境中会被拒绝（`TypeError: not granted`）。弹窗的 `focus`/`blur` 校验同理，需要先让弹窗页在前台。
 

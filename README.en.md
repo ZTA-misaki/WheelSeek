@@ -21,9 +21,9 @@ Manifest V3 · Chrome 114+ · v1.1.0
 
 | Light theme (seconds) | Dark theme (frames) |
 | --- | --- |
-| ![WheelSeek popup, light theme, 5-second step](docs/popup-light.png) | ![WheelSeek popup, dark theme, frame stepping](docs/popup-dark.png) |
+| ![WheelSeek popup, light theme, 5-second step, English interface](docs/en/popup-light.png) | ![WheelSeek popup, dark theme, frame stepping, English interface](docs/en/popup-dark.png) |
 
-> Screenshots show the Simplified Chinese interface; the popup itself can switch between five interface languages.
+> Screenshots show the English interface. The same popup also switches to Simplified Chinese, Japanese, Korean, and Russian.
 
 ## Features
 

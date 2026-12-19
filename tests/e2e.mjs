@@ -1046,6 +1046,24 @@ async function main() {
       assert.ok(ui.innerHeight >= ui.contentHeight, `${choice} frames popup needs scrolling`);
     }
 
+    // Mirror the Chinese docs screenshots with an English UI pair for the English site and README.
+    await setSettings({ language: 'en' });
+    await reloadPopup();
+    await popup.cdp.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-color-scheme', value: 'light' }],
+    });
+    ui = await popupUi();
+    assert.equal(ui.unit, 'seconds');
+    assert.equal(ui.language, 'en');
+    await capturePopup('en/popup-light.png', ui.contentHeight);
+    await popupClick('#unitFrames');
+    await waitForSaved();
+    await popup.cdp.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-color-scheme', value: 'dark' }],
+    });
+    ui = await popupUi();
+    await capturePopup('en/popup-dark.png', ui.contentHeight);
+
     await page.navigate(`${server.origin}/tests/fixtures/demo.html`);
     await waitFor(
       async () =>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="lang-en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Live test — WheelSeek</title>
+    <meta name="description" content="Try WheelSeek on a real HTML5 video: with the extension installed, scroll the mouse wheel over the video to fast-forward or rewind." />
+    <meta name="theme-color" content="#f4f0e7" />
+    <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/en/try.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/try.html" />
+    <link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../site.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("wheelseek-theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z" /></symbol>
+    </svg>
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="WheelSeek home">
+          <img class="brand-mark" src="../icon-512.png" width="32" height="32" alt="" />
+          <span class="brand-name">WheelSeek</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="./#features">Features</a>
+          <a href="./#interface">Interface</a>
+          <a href="try.html" aria-current="page">Try it</a>
+          <a href="./#install">Install</a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../try.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme" data-theme-toggle>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a class="button button--primary button--small" href="./#install">Install</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap try-main" id="main">
+      <header class="try-intro">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Live test</p>
+        <h1>Scroll the video,<br />not the page.</h1>
+        <p class="try-lede">
+          Already installed WheelSeek? Put the pointer on the video below: scroll down to fast-forward, up to rewind. If you haven't installed it yet, see the
+          <a class="inline-link" href="./#install">installation steps</a>.
+        </p>
+      </header>
+
+      <div class="try-layout">
+        <section class="try-player-card" aria-label="Video test area">
+          <div class="try-card-bar" aria-hidden="true">
+            <span class="window-dots window-dots--dark"><i></i><i></i><i></i></span>
+            <span>WHEELSEEK · LIVE TEST</span>
+            <span>HTML5 &lt;video&gt;</span>
+          </div>
+          <div class="try-video-wrap">
+            <video
+              id="tryVideo"
+              data-try-video
+              controls
+              muted
+              preload="metadata"
+              playsinline
+              width="960"
+              height="540"
+              src="../media/sintel-trailer.mp4"
+            ></video>
+          </div>
+          <div class="try-readout" aria-live="off">
+            <span class="try-state" data-try-state>Loading</span>
+            <span>Now <strong data-try-time>00:00.000</strong> / <span data-try-duration>00:52.208</span></span>
+            <span class="try-readout-hint">Scroll on the video · 5 seconds by default</span>
+          </div>
+        </section>
+
+        <aside class="try-side" aria-label="Testing tips">
+          <div class="try-note">
+            <span class="try-num">01</span>
+            <h2>Confirm the pointer is inside the frame</h2>
+            <p>Move the mouse onto the video before scrolling. When the pointer leaves the player for the page background or sidebar, the wheel should go back to normal page scrolling.</p>
+          </div>
+          <div class="try-note">
+            <span class="try-num">02</span>
+            <h2>Watch the time readout</h2>
+            <p>Scroll down once to fast-forward 5 seconds; scroll up once to rewind 5 seconds. The toast appears briefly and the readout below updates in step.</p>
+          </div>
+          <div class="try-note">
+            <span class="try-num">03</span>
+            <h2>Change units in the popup</h2>
+            <p>Click the WheelSeek icon in the toolbar to switch to Frames and adjust the step. Frame mode pauses the video during stepping by default.</p>
+          </div>
+          <p class="try-credit">
+            Sample clip: <a href="https://durian.blender.org/" target="_blank" rel="noopener noreferrer">Sintel</a> trailer · © Blender Foundation · CC BY 3.0
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--compact">
+      <div class="wrap footer-bottom">
+        <span>© 2026 WheelSeek contributors · MIT License</span>
+        <span><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/ZTA-misaki/WheelSeek">GitHub</a></span>
+      </div>
+    </footer>
+    <script src="../site.js" defer></script>
+  </body>
+</html>

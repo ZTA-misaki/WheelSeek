@@ -1,18 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zta-misaki.github.io/WheelSeek/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://zta-misaki.github.io/WheelSeek/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://zta-misaki.github.io/WheelSeek/try.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/try.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/try.html" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://zta-misaki.github.io/WheelSeek/en/try.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/try.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/try.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://zta-misaki.github.io/WheelSeek/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://zta-misaki.github.io/WheelSeek/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
 </urlset>

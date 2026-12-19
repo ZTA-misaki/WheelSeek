@@ -387,6 +387,30 @@ kbd {
   margin-left: 10px;
 }
 
+.lang-link {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 38px;
+  height: 37px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.lang-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -493,6 +517,19 @@ html[data-theme="dark"] .theme-toggle .icon--moon {
   font-style: normal;
   font-weight: 700;
   letter-spacing: -0.045em;
+}
+
+html.lang-en .hero-copy h1 {
+  font-size: clamp(3rem, 6.2vw, 5.35rem);
+  letter-spacing: -0.055em;
+}
+
+html.lang-en .hero-copy h1 em {
+  letter-spacing: -0.035em;
+}
+
+html.lang-en .showcase-copy h2 {
+  font-size: clamp(2.45rem, 4.3vw, 3.75rem);
 }
 
 .hero-lede {
@@ -2216,6 +2253,11 @@ html[data-theme="dark"] .theme-toggle .icon--moon {
   line-height: 1.02;
 }
 
+html.lang-en .try-intro h1 {
+  font-size: clamp(2.55rem, 5.8vw, 4.75rem);
+  letter-spacing: -0.045em;
+}
+
 .try-lede {
   max-width: 42em;
   color: var(--ink-2);
@@ -2896,8 +2938,22 @@ html[data-theme="dark"] .theme-toggle .icon--moon {
 }
 
 @media (max-width: 380px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
   .brand-name {
-    font-size: 16px;
+    font-size: 15px;
+  }
+
+  .header-inner {
+    gap: 10px;
   }
 
   .header-actions {
@@ -2909,8 +2965,26 @@ html[data-theme="dark"] .theme-toggle .icon--moon {
     height: 34px;
   }
 
+  .lang-link {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+  }
+
+  .header-actions .button--small {
+    padding: 0 11px;
+  }
+
+  .header-actions .button--small .icon {
+    display: none;
+  }
+
   .hero-copy h1 {
     font-size: clamp(2.85rem, 14.6vw, 3.45rem);
+  }
+
+  html.lang-en .hero-copy h1 {
+    font-size: 2.55rem;
   }
 
   .hero-actions .button {

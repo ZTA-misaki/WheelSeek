@@ -4,6 +4,8 @@
 
 Manifest V3 · Chrome 114+ · v1.0.0
 
+**语言：** 简体中文 · [English](README.en.md)
+
 **官网：** [zta-misaki.github.io/WheelSeek](https://zta-misaki.github.io/WheelSeek/) · **GitHub：** [ZTA-misaki/WheelSeek](https://github.com/ZTA-misaki/WheelSeek) · **下载：** [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · **反馈：** [Issues](https://github.com/ZTA-misaki/WheelSeek/issues)
 
 | 明亮主题（按秒） | 暗色主题（按帧） |

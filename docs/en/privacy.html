@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy Notice — WheelSeek</title>
+    <meta name="description" content="WheelSeek privacy notice: no personal data is collected, uploaded or sold; pointer checks and wheel actions stay local." />
+    <meta name="theme-color" content="#f4f0e7" />
+    <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/en/privacy.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://zta-misaki.github.io/WheelSeek/en/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://zta-misaki.github.io/WheelSeek/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../site.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("wheelseek-theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z" /></symbol>
+    </svg>
+    <header class="site-header is-scrolled" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="WheelSeek home">
+          <img class="brand-mark" src="../icon-512.png" width="32" height="32" alt="" />
+          <span class="brand-name">WheelSeek</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="./#features">Features</a>
+          <a href="./#interface">Interface</a>
+          <a href="try.html">Try it</a>
+          <a href="./#install">Install</a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../privacy.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme" data-theme-toggle>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a class="button button--ghost button--small" href="./">Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap legal-main" id="main">
+      <header class="legal-head">
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy Notice</h1>
+        <p class="legal-lede">
+          The short version: WheelSeek does not collect, upload or sell your personal data. Wheel actions and video timing are handled locally, inside your own browser.
+        </p>
+        <p class="legal-updated">Effective December 20, 2026 · Applies to WheelSeek 1.0.0</p>
+      </header>
+
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="On this page">
+          <a href="#collection">What we don't collect</a>
+          <a href="#local">How the extension works</a>
+          <a href="#storage">Settings storage</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#third-parties">Third parties and remote code</a>
+          <a href="#website">This website</a>
+          <a href="#changes">Changes and contact</a>
+        </nav>
+
+        <article class="legal-content">
+          <section id="collection">
+            <h2>What we don't collect</h2>
+            <p>
+              WheelSeek has no accounts, analytics, ads, tracking tools or data-selling business. The extension does not collect or send to the developer your name, email address, IP address, browsing history, viewing activity, video frames, typed text, device identifiers or location data.
+            </p>
+            <p>
+              The extension works without a network connection and contains no remote code. It has no server and does not upload the sites you visit or the videos you watch anywhere.
+            </p>
+          </section>
+
+          <section id="local">
+            <h2>How the extension works</h2>
+            <p>
+              When you scroll the wheel with the pointer over a web video, or while a video is fullscreen, WheelSeek reads only inside the browser: the video element's position and display size, current playback time, duration and seekable ranges, frame timestamps supplied by the browser, the size of this wheel event, and your settings.
+            </p>
+            <p>
+              That information is used on the spot to decide whether to fast-forward or rewind, and to set the video's <code>currentTime</code>. It is not persisted and does not leave the current device. When the pointer is not over a video and no video is fullscreen, WheelSeek does not intercept the wheel.
+            </p>
+          </section>
+
+          <section id="storage">
+            <h2>Settings storage</h2>
+            <p>
+              The extension stores your selected settings using <code>chrome.storage.sync</code>: main switch, step unit, seconds, frames, frame rate, direction, trigger key, pause on frame step, and the step toast. With browser sync enabled, these settings are synced by your browser account; the developer cannot see them.
+            </p>
+            <p>Uninstalling the extension removes its local data; sync data associated with your browser account is managed by the browser.</p>
+          </section>
+
+          <section id="permissions">
+            <h2>Permissions</h2>
+            <ul>
+              <li><strong>storage:</strong> saves and syncs the settings listed above.</li>
+              <li>
+                <strong>Site access (content script):</strong> to tell whether the pointer is over a video on any page you visit, a content script runs locally inside the page. It does not transmit page content to the developer or any server, and it does not handle the wheel unless the pointer is over a video or a video is fullscreen.
+              </li>
+            </ul>
+            <p>Wheel gestures held with <code>Ctrl</code> or <code>⌘</code> always go to the browser and are never used to seek.</p>
+          </section>
+
+          <section id="third-parties">
+            <h2>Third parties and remote code</h2>
+            <p>
+              The extension contains no third-party scripts, remote fonts, analytics SDKs, ads or tracking pixels, and it does not load or execute remote code. Settings are stored only in browser extension storage.
+            </p>
+          </section>
+
+          <section id="website">
+            <h2>This website</h2>
+            <p>
+              This website is a static site hosted on GitHub Pages. The site itself sets no cookies and uses no analytics or ads. Your theme preference is stored only in browser <code>localStorage</code> to remember whether you chose light or dark. The hosting platform may process basic access logs under its own policies; those logs are not collected or analyzed by the WheelSeek developer.
+            </p>
+          </section>
+
+          <section id="changes">
+            <h2>Changes and contact</h2>
+            <p>
+              If the extension's data practices change, we will update this page and revise the effective date. For questions, suggestions or privacy concerns, contact us through
+              <a class="inline-link" href="https://github.com/ZTA-misaki/WheelSeek/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+              .
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <div class="legal-return">
+        <a class="button button--primary" href="./">Back to WheelSeek</a>
+        <a class="button button--ghost" href="https://github.com/ZTA-misaki/WheelSeek/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">Read the user guide</a>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--compact">
+      <div class="wrap footer-bottom">
+        <span>© 2026 WheelSeek contributors · MIT License</span>
+        <span><a href="./">Home</a> · <a href="try.html">Try it</a> · <a href="https://github.com/ZTA-misaki/WheelSeek">GitHub</a></span>
+      </div>
+    </footer>
+    <script src="../site.js" defer></script>
+  </body>
+</html>

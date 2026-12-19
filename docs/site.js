@@ -2,6 +2,36 @@
   "use strict";
 
   const root = document.documentElement;
+  const isEnglish = String(root.lang || "").toLowerCase().startsWith("en");
+  const words = isEnglish
+    ? {
+        loading: "Loading",
+        playing: "Playing",
+        paused: "Paused",
+        ended: "Ended",
+        live: "Live",
+        playDemo: "Play demo",
+        pauseDemo: "Pause demo",
+        atEnd: "At the end",
+        atStart: "At the start",
+        switchDark: "Switch to dark theme",
+        switchLight: "Switch to light theme",
+        step: (direction, seconds) => `${direction > 0 ? "Fast-forward" : "Rewind"} ${seconds}s`,
+      }
+    : {
+        loading: "读取中",
+        playing: "播放中",
+        paused: "已暂停",
+        ended: "已结束",
+        live: "直播",
+        playDemo: "播放演示",
+        pauseDemo: "暂停演示",
+        atEnd: "已到结尾",
+        atStart: "已到开头",
+        switchDark: "切换为暗色主题",
+        switchLight: "切换为明亮主题",
+        step: (direction, seconds) => `${direction > 0 ? "快进" : "快退"} ${seconds} 秒`,
+      };
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const themeToggle = document.querySelector("[data-theme-toggle]");
   const previewButtons = [...document.querySelectorAll("[data-popup-theme]")];
@@ -37,7 +67,7 @@
     root.dataset.theme = next;
     if (themeMeta) themeMeta.setAttribute("content", next === "dark" ? "#0b0f12" : "#f4f0e7");
     if (themeToggle) {
-      const label = next === "dark" ? "切换为明亮主题" : "切换为暗色主题";
+      const label = next === "dark" ? words.switchLight : words.switchDark;
       themeToggle.setAttribute("aria-label", label);
       themeToggle.setAttribute("title", label);
     }
@@ -101,10 +131,11 @@
     const paintTryVideo = () => {
       if (timeLabel) timeLabel.textContent = formatTryTime(tryVideo.currentTime);
       if (durationLabel) {
-        durationLabel.textContent = Number.isFinite(tryVideo.duration) ? formatTryTime(tryVideo.duration) : "直播";
+        durationLabel.textContent = Number.isFinite(tryVideo.duration) ? formatTryTime(tryVideo.duration) : words.live;
       }
       if (stateLabel) {
-        stateLabel.textContent = tryVideo.ended ? "已结束" : tryVideo.paused ? "已暂停" : "播放中";
+        stateLabel.textContent =
+          tryVideo.readyState < 1 ? words.loading : tryVideo.ended ? words.ended : tryVideo.paused ? words.paused : words.playing;
         stateLabel.classList.toggle("is-playing", !tryVideo.paused && !tryVideo.ended);
       }
     };
@@ -167,7 +198,7 @@
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
     playButton.dataset.playing = "false";
-    playButton.setAttribute("aria-label", "播放演示");
+    playButton.setAttribute("aria-label", words.playDemo);
   }
 
   function frame(timestamp) {
@@ -178,8 +209,8 @@
     time = Math.min(DURATION, time + delta);
     render();
     if (time >= DURATION - 0.0001) {
-      stopPlayback();
-      showToast("已到结尾", `${formatTime(time)} / ${formatTime(DURATION)}`);
+    stopPlayback();
+      showToast(words.atEnd, `${formatTime(time)} / ${formatTime(DURATION)}`);
       return;
     }
     rafId = requestAnimationFrame(frame);
@@ -198,7 +229,7 @@
     playing = true;
     lastFrame = 0;
     playButton.dataset.playing = "true";
-    playButton.setAttribute("aria-label", "暂停演示");
+    playButton.setAttribute("aria-label", words.pauseDemo);
     rafId = requestAnimationFrame(frame);
   }
 
@@ -209,10 +240,10 @@
     render();
     if (!direction) return;
     if (!moved) {
-      showToast(direction > 0 ? "已到结尾" : "已到开头", `${formatTime(time)} / ${formatTime(DURATION)}`);
+      showToast(direction > 0 ? words.atEnd : words.atStart, `${formatTime(time)} / ${formatTime(DURATION)}`);
     } else {
       showToast(
-        `${direction > 0 ? "快进" : "快退"} ${STEP} 秒`,
+        words.step(direction, STEP),
         `${formatTime(time)} / ${formatTime(DURATION)}`,
       );
     }

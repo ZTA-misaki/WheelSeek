@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WheelSeek 测试视频</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #0e1217;
+        --panel: #171d24;
+        --ink: #f4efe6;
+        --muted: #98a0a4;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent: #ff7048;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--page); scroll-behavior: auto; }
+      body {
+        margin: 0;
+        background: radial-gradient(900px 500px at 70% -10%, rgba(255, 112, 72, 0.12), transparent 70%), var(--page);
+        color: var(--ink);
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      }
+      .page { width: min(1180px, 100%); margin: 0 auto; padding: 28px 28px 1200px; }
+      .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 20px; }
+      .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: 0.16em; }
+      h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -0.035em; }
+      .hero p:last-child { max-width: 660px; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+      .legend {
+        flex: none;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+      .legend b { color: var(--ink); font-weight: 650; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+      .player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #000;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      }
+      .player video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
+      .custom-controls {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 52px;
+        padding: 10px 14px 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+        font-size: 12px;
+      }
+      .control-button {
+        height: 30px;
+        padding: 0 13px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .control-button:hover { background: rgba(255, 255, 255, 0.18); }
+      .control-time { margin-left: auto; color: rgba(255, 255, 255, 0.74); font-variant-numeric: tabular-nums; }
+      .fs-void { display: none; }
+      .player:fullscreen {
+        display: flex;
+        align-items: stretch;
+        width: 100vw !important;
+        height: 100vh !important;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        background: #05070a;
+      }
+      .player:fullscreen video { flex: none; width: 72vw; height: 100vh; }
+      .player:fullscreen .custom-controls { display: none; }
+      .player:fullscreen .fs-void {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #080c11;
+        color: #76818a;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
+      }
+      .side-panel {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--panel);
+      }
+      .side-panel .eyebrow { margin-bottom: 10px; color: #7f8c96; }
+      .side-panel h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; letter-spacing: -0.02em; }
+      .side-panel p:last-child { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+      .readout {
+        margin-top: 16px;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #10151b;
+        color: #c6ced4;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.65;
+        white-space: pre-wrap;
+      }
+      .scroll-content { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--line); }
+      .scroll-content h2 { margin: 0 0 6px; font-size: 18px; }
+      .scroll-content > p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .card { min-height: 168px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+      .card h3 { margin: 0 0 8px; font-size: 14px; }
+      .card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+      .card code { color: #ffad94; font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+      .tall-space { height: 720px; }
+      .tall-space p { color: #5e6b74; font-size: 12px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">WHEELSEEK · TEST PLAYGROUND</p>
+          <h1>在视频上滚动，时间才会跳转。</h1>
+          <p>这是扩展的自动化验证页：普通区域保留页面滚动，视频画面、覆盖控件和全屏留白区由 WheelSeek 接管。</p>
+        </div>
+        <div class="legend"><b>滚轮向下</b>　快进<br /><b>滚轮向上</b>　快退</div>
+      </header>
+
+      <section class="layout">
+        <div class="player" id="player">
+          <video id="mainVideo" src="/media/sintel-trailer.mp4" preload="auto" muted playsinline></video>
+          <div class="custom-controls">
+            <button type="button" class="control-button" id="playButton">播放</button>
+            <button type="button" class="control-button" id="fullscreenButton">进入全屏</button>
+            <button type="button" class="control-button" id="nativeFullscreenButton">视频全屏</button>
+            <span class="control-time" id="controlTime">00.000 / 52.209</span>
+          </div>
+          <div class="fs-void" id="fsVoid">全屏时，这块留白区也由 WheelSeek 接管。<br />将指针放在这里滚动，仍应快进 / 快退。</div>
+        </div>
+
+        <aside class="side-panel" id="sidePanel">
+          <p class="eyebrow">播放器外侧 · 不接管</p>
+          <h2>在这里滚动不会快进</h2>
+          <p>页面应该像平常一样滚动。扩展只会在指针命中视频画面，或视频处于全屏时处理滚轮。</p>
+          <div class="readout" id="readout">读取中…</div>
+        </aside>
+      </section>
+
+      <section class="scroll-content">
+        <h2>下方是可滚动的内容区</h2>
+        <p>用于验证：在播放器外滚动页面时，时间不变，页面照常滚动。</p>
+        <div class="cards">
+          <article class="card"><h3>01 · 按秒</h3><p>默认每次 <code>5 秒</code>。可在弹窗中改为 0.1–600 秒，或直接点常用步长。</p></article>
+          <article class="card"><h3>02 · 按帧</h3><p>每次 <code>1 帧</code>，帧率自动识别或手动指定。按帧步进时默认暂停。</p></article>
+          <article class="card"><h3>03 · 严格范围</h3><p>指针在视频矩形内，或文档存在带视频的全屏元素。其余滚轮事件不拦截。</p></article>
+          <article class="card"><h3>04 · 覆盖控件</h3><p>播放器自己的按钮和蒙层只要覆盖在画面里，滚轮仍由视频接管。</p></article>
+          <article class="card"><h3>05 · 全屏留白</h3><p>全屏容器内的视频外侧区域仍会控制全屏视频，哪怕指针不在视频矩形内。</p></article>
+          <article class="card"><h3>06 · 原生全屏</h3><p>如果 <code>&lt;video&gt;</code> 自身进入全屏，也能使用滚轮步进。</p></article>
+        </div>
+        <div class="tall-space"><p>↓ 继续滚动以验证页面滚轮未被全局劫持 ↓</p></div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const video = document.getElementById('mainVideo');
+        const player = document.getElementById('player');
+        const playButton = document.getElementById('playButton');
+        const fullscreenButton = document.getElementById('fullscreenButton');
+        const nativeFullscreenButton = document.getElementById('nativeFullscreenButton');
+        const controlTime = document.getElementById('controlTime');
+        const readout = document.getElementById('readout');
+
+        window.__video = video;
+        window.__frame = { mediaTime: null, presentedFrames: null, at: null };
+        window.__pageWheelEvents = 0;
+        window.addEventListener(
+          'wheel',
+          () => {
+            window.__pageWheelEvents += 1;
+          },
+          { capture: true, passive: true },
+        );
+
+        function watchFrame(now, metadata) {
+          window.__frame = {
+            mediaTime: metadata.mediaTime,
+            presentedFrames: metadata.presentedFrames,
+            at: now,
+          };
+          video.requestVideoFrameCallback(watchFrame);
+        }
+        if (typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(watchFrame);
+
+        window.__ready = new Promise((resolve) => {
+          if (video.readyState >= 1) resolve(true);
+          else video.addEventListener('loadedmetadata', () => resolve(true), { once: true });
+        });
+
+        function formatTime(seconds) {
+          const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+          return `${String(Math.floor(safe / 60)).padStart(2, '0')}.${String(Math.floor((safe % 60) * 1000)).padStart(3, '0')}`;
+        }
+
+        function updateReadout() {
+          controlTime.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+          readout.textContent = [
+            `currentTime  ${video.currentTime.toFixed(3)}`,
+            `duration     ${Number.isFinite(video.duration) ? video.duration.toFixed(3) : 'live'}`,
+            `paused       ${video.paused}`,
+            `frame PTS    ${window.__frame.mediaTime === null ? '—' : window.__frame.mediaTime.toFixed(6)}`,
+            `scrollY      ${Math.round(window.scrollY)}`,
+            `fullscreen   ${document.fullscreenElement ? document.fullscreenElement.id || document.fullscreenElement.tagName : '—'}`,
+          ].join('\n');
+        }
+
+        window.__state = () => {
+          const rect = video.getBoundingClientRect();
+          const host = document.getElementById('wheelseek-toast-host');
+          const toast = host && host.shadowRoot ? host.shadowRoot.querySelector('.toast') : null;
+          let toastInfo = null;
+          if (host && toast) {
+            toastInfo = {
+              open: host.matches(':popover-open'),
+              visible: toast.classList.contains('is-visible'),
+              title: toast.querySelector('.title')?.textContent || '',
+              time: toast.querySelector('.time')?.textContent || '',
+            };
+          }
+          return {
+            currentTime: video.currentTime,
+            duration: video.duration,
+            paused: video.paused,
+            ended: video.ended,
+            readyState: video.readyState,
+            fullscreen: Boolean(document.fullscreenElement),
+            fullscreenId: document.fullscreenElement ? document.fullscreenElement.id || document.fullscreenElement.tagName : null,
+            scrollY: window.scrollY,
+            pageWheelEvents: window.__pageWheelEvents,
+            frame: window.__frame,
+            rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+            toast: toastInfo,
+          };
+        };
+
+        window.__seekTo = (time) =>
+          new Promise((resolve) => {
+            let done = false;
+            const finish = () => {
+              if (done) return;
+              done = true;
+              setTimeout(() => resolve(window.__state()), 120);
+            };
+            const alreadyThere = Math.abs(video.currentTime - time) < 0.00001 && !video.seeking;
+            if (alreadyThere) {
+              finish();
+              return;
+            }
+            video.addEventListener('seeked', finish, { once: true });
+            video.currentTime = time;
+            setTimeout(finish, 1600);
+          });
+
+        window.__resetPlayground = async () => {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          video.pause();
+          window.scrollTo(0, 0);
+          await window.__seekTo(0.5);
+          updateReadout();
+          return window.__state();
+        };
+
+        window.__play = async () => {
+          await video.play();
+          return window.__state();
+        };
+
+        window.__pause = () => {
+          video.pause();
+          return window.__state();
+        };
+
+        playButton.addEventListener('click', async () => {
+          if (video.paused) await video.play();
+          else video.pause();
+          playButton.textContent = video.paused ? '播放' : '暂停';
+        });
+        fullscreenButton.addEventListener('click', async () => {
+          try {
+            await player.requestFullscreen();
+          } catch (error) {
+            console.error('Fullscreen request failed', error);
+          }
+        });
+        nativeFullscreenButton.addEventListener('click', async () => {
+          try {
+            await video.requestFullscreen();
+          } catch (error) {
+            console.error('Native video fullscreen request failed', error);
+          }
+        });
+        video.addEventListener('play', () => { playButton.textContent = '暂停'; });
+        video.addEventListener('pause', () => { playButton.textContent = '播放'; });
+        video.addEventListener('timeupdate', updateReadout);
+        document.addEventListener('fullscreenchange', updateReadout);
+        window.addEventListener('scroll', updateReadout, { passive: true });
+        window.__ready.then(updateReadout);
+        updateReadout();
+      })();
+    </script>
+  </body>
+</html>

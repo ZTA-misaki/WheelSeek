@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WheelSeek iframe test</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        padding: 26px;
+        background: #0e1217;
+        color: #f4efe6;
+        font-family: ui-sans-serif, -apple-system, "PingFang SC", sans-serif;
+      }
+      h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.025em; }
+      p { margin: 0 0 18px; color: #98a0a4; font-size: 13px; }
+      iframe { display: block; width: 760px; max-width: 100%; height: 428px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; background: #000; }
+      .below { width: 760px; max-width: 100%; height: 900px; margin-top: 50px; color: #77838c; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>iframe 内的视频</h1>
+    <p>指针放入下方视频画面后滚动，时间应变化；iframe 外仍由页面滚动。</p>
+    <iframe id="videoFrame" title="视频播放器" src="/tests/fixtures/iframe-video.html"></iframe>
+    <div class="below">iframe 外部的可滚动内容。在 iframe 外侧滚动只应滚动页面。</div>
+  </body>
+</html>

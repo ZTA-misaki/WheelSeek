@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WheelSeek iframe video</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+      video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <video id="iframeVideo" src="/media/sintel-trailer.mp4" preload="auto" muted playsinline></video>
+    <script>
+      const video = document.getElementById('iframeVideo');
+      window.__video = video;
+      window.__state = () => {
+        const rect = video.getBoundingClientRect();
+        return {
+          currentTime: video.currentTime,
+          duration: video.duration,
+          paused: video.paused,
+          rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+        };
+      };
+      window.__seekTo = (time) =>
+        new Promise((resolve) => {
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            setTimeout(() => resolve(window.__state()), 120);
+          };
+          if (Math.abs(video.currentTime - time) < 0.00001 && !video.seeking) {
+            finish();
+            return;
+          }
+          video.addEventListener('seeked', finish, { once: true });
+          video.currentTime = time;
+          setTimeout(finish, 1600);
+        });
+    </script>
+  </body>
+</html>

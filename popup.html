@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>WheelSeek 滚轮快进</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon48.png" width="36" height="36" alt="" />
+          <div class="brand-copy">
+            <h1>WheelSeek</h1>
+            <p>滚轮快进 · 视频回退</p>
+          </div>
+        </div>
+        <label class="master" id="masterControl">
+          <span class="master-text" id="masterText">已开启</span>
+          <input class="visually-hidden" type="checkbox" id="enabledToggle" aria-label="启用滚轮快进" />
+          <span class="switch" aria-hidden="true"><span class="switch-knob"></span></span>
+        </label>
+      </header>
+
+      <div class="scope-note" role="note">
+        <span class="scope-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2.75" y="5.5" width="21.5" height="15.5" rx="4.25" stroke="currentColor" stroke-width="1.8" />
+            <path d="M10.3 10.3v6l5.4-3-5.4-3Z" fill="currentColor" />
+            <rect x="21" y="13.5" width="8.5" height="14" rx="4.25" fill="var(--scope-mouse-fill)" stroke="currentColor" stroke-width="1.6" />
+            <path d="M25.25 17v2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <p>
+          <strong>仅在视频上接管滚轮</strong>
+          <span>指针进入视频画面，或视频全屏时生效</span>
+        </p>
+      </div>
+
+      <fieldset class="config" id="configFieldset">
+        <legend class="visually-hidden">WheelSeek 选项</legend>
+
+        <section class="step-card" aria-labelledby="stepTitle">
+          <div class="card-heading">
+            <div>
+              <h2 id="stepTitle">单次步进</h2>
+              <p id="stepHint">每次滚动跳转 5 秒</p>
+            </div>
+            <div class="mode-switch" role="group" aria-label="步进单位">
+              <button type="button" class="mode-button is-active" id="unitSeconds" data-unit="seconds" aria-pressed="true">按秒</button>
+              <button type="button" class="mode-button" id="unitFrames" data-unit="frames" aria-pressed="false">按帧</button>
+            </div>
+          </div>
+
+          <div class="stepper" role="group" aria-label="调整单次步进">
+            <button type="button" class="stepper-button" id="decrement" aria-label="减小单次步进">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11" /></svg>
+            </button>
+            <label class="step-field" for="stepValue">
+              <span class="visually-hidden" id="stepValueLabel">单次步进数值</span>
+              <input
+                id="stepValue"
+                type="number"
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                aria-labelledby="stepValueLabel"
+              />
+              <span class="step-unit" id="stepUnit">秒</span>
+            </label>
+            <button type="button" class="stepper-button" id="increment" aria-label="增大单次步进">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11" /></svg>
+            </button>
+          </div>
+
+          <div class="presets" id="presets" role="group" aria-label="常用步长"></div>
+
+          <div class="frame-options" id="frameOptions" hidden>
+            <div class="frame-label">
+              <label for="frameRate">视频帧率</label>
+              <span>决定一帧换算成多少秒</span>
+            </div>
+            <div class="select-shell is-dark frame-select">
+              <select id="frameRate" aria-label="视频帧率">
+                <option value="auto">自动识别（默认 30）</option>
+                <option value="23.976">23.976 fps</option>
+                <option value="24">24 fps</option>
+                <option value="25">25 fps</option>
+                <option value="29.97">29.97 fps</option>
+                <option value="30">30 fps</option>
+                <option value="48">48 fps</option>
+                <option value="50">50 fps</option>
+                <option value="59.94">59.94 fps</option>
+                <option value="60">60 fps</option>
+                <option value="120">120 fps</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="方向和触发方式">
+          <div class="setting-row">
+            <div class="setting-copy">
+              <span class="setting-title">向下滚动</span>
+              <span class="setting-desc">向上滚动自动反向</span>
+            </div>
+            <div class="segmented" role="group" aria-label="向下滚动时快进还是快退">
+              <button type="button" class="segment-button is-active" id="dirForward" aria-pressed="true">快进</button>
+              <button type="button" class="segment-button" id="dirBackward" aria-pressed="false">快退</button>
+            </div>
+          </div>
+          <div class="row-divider" role="presentation"></div>
+          <div class="setting-row">
+            <div class="setting-copy">
+              <span class="setting-title">触发按键</span>
+              <span class="setting-desc">和滚轮一起按住</span>
+            </div>
+            <div class="select-shell">
+              <select id="modifier" aria-label="触发滚轮控制需要按住的键">
+                <option value="none">无需按键</option>
+                <option value="alt">按住 Alt</option>
+                <option value="shift">按住 Shift</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div class="checks">
+          <label class="check-option" id="pauseOption">
+            <input class="visually-hidden" type="checkbox" id="pauseOnFrameStep" />
+            <span class="checkbox" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.8" /></svg>
+            </span>
+            <span class="check-copy">
+              <span>按帧时暂停</span>
+              <small id="pauseDesc">步进后保持暂停</small>
+            </span>
+          </label>
+          <label class="check-option" id="toastOption">
+            <input class="visually-hidden" type="checkbox" id="showToast" />
+            <span class="checkbox" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.8" /></svg>
+            </span>
+            <span class="check-copy">
+              <span>显示步进提示</span>
+              <small>视频画面上方短暂提示</small>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <footer class="footer">
+        <div class="save-state" id="saveState" data-state="idle" role="status" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="saveText">设置自动保存</span>
+        </div>
+        <button type="button" class="text-button" id="resetButton" title="恢复所有选项的默认值">恢复默认</button>
+      </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

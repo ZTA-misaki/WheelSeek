@@ -11,11 +11,11 @@
 
 Turn your mouse wheel into a timeline for web video. **Only when the pointer is over a video, or a video is fullscreen**, scroll down to fast-forward and up to rewind. Set each step in seconds or in frames.
 
-Manifest V3 · Chrome 114+ · v1.0.0
+Manifest V3 · Chrome 114+ · v1.1.0
 
 **Language:** English · [简体中文](README.md)
 
-[Website](https://zta-misaki.github.io/WheelSeek/en/) · [Live test](https://zta-misaki.github.io/WheelSeek/en/try.html) · [Download v1.0.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [Feedback](https://github.com/ZTA-misaki/WheelSeek/issues)
+[Website](https://zta-misaki.github.io/WheelSeek/en/) · [Live test](https://zta-misaki.github.io/WheelSeek/en/try.html) · [Download v1.1.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [Feedback](https://github.com/ZTA-misaki/WheelSeek/issues)
 
 ## A look inside
 
@@ -23,7 +23,7 @@ Manifest V3 · Chrome 114+ · v1.0.0
 | --- | --- |
 | ![WheelSeek popup, light theme, 5-second step](docs/popup-light.png) | ![WheelSeek popup, dark theme, frame stepping](docs/popup-dark.png) |
 
-> The popup interface shown is currently in Simplified Chinese.
+> Screenshots show the Simplified Chinese interface; the popup itself can switch between five interface languages.
 
 ## Features
 
@@ -35,13 +35,14 @@ Manifest V3 · Chrome 114+ · v1.0.0
 - **Auto-pause for frames.** Frame stepping pauses playback so you can inspect a frame; this can be turned off.
 - **Step toast.** A short message above the video shows “Forward 5s”, “Rewind 1 frame”, and the current time. It also works in fullscreen and can be disabled.
 - **Touchpad-friendly.** Each regular wheel notch is one step. Small high-resolution trackpad events accumulate to a threshold; inertia after a step does not keep accumulating.
+- **Five interface languages.** Simplified Chinese, English, Japanese, Korean and Russian. Switch from the bottom row of the popup; Auto follows the browser. Labels and step toasts change together.
 - **And more.** Master switch, autosave, reset to defaults, light/dark themes, videos inside iframes, and clamping at `0`, the end, or the seekable range.
 
 ## Install
 
 ### Load the release package
 
-1. Download `WheelSeek-1.0.0.zip` from [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) and extract it to a permanent folder. You should see `manifest.json` directly inside it.
+1. Download `WheelSeek-1.1.0.zip` from [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) and extract it to a permanent folder. You should see `manifest.json` directly inside it.
 2. Open `chrome://extensions` in Chrome (or `edge://extensions` in Edge).
 3. Turn on **Developer mode** in the top right.
 4. Click **Load unpacked** and choose the extracted folder.
@@ -79,6 +80,7 @@ Click the toolbar icon to open the popup. Changes save immediately; there is no 
 | Setting | Default | Description |
 | --- | --- | --- |
 | Main switch (top right) | On | When paused, WheelSeek does not intercept the wheel at all |
+| Interface language | Auto (browser) | Simplified Chinese / English / 日本語 / 한국어 / Русский; changes apply immediately |
 | Unit | Seconds | Switch between **Seconds / Frames**; each remembers its own step |
 | Step | 5 s | Seconds: 0.1–600, up to two decimals; frames: integer 1–600 |
 | Presets | 5 s | Seconds: 1 / 3 / 5 / 10 / 30; frames: 1 / 5 / 10 / 30 / 60 |
@@ -140,6 +142,7 @@ WheelSeek/
 ├── content.js             # wheel interception, video targeting, frame control, toast
 ├── popup.html/css/js      # settings popup
 ├── icons/                 # 16 / 32 / 48 / 128 icons
+├── _locales/              # browser-facing locale messages: zh_CN / en / ja / ko / ru
 ├── docs/                  # GitHub Pages site (Chinese + English), screenshots, icons
 ├── store/                 # Microsoft Edge Add-ons listing copy and assets
 ├── tests/                 # unit tests, E2E, test pages and sample video
@@ -154,8 +157,8 @@ WheelSeek/
 ## Development
 
 ```bash
-node --test tests/core.test.mjs     # 12 pure-logic unit tests
-node tests/e2e.mjs                  # 22 headless Chromium E2E scenarios
+node --test tests/core.test.mjs     # 15 pure-logic unit tests
+node tests/e2e.mjs                  # 23 headless Chromium E2E scenarios
 python tools/package.py             # builds the release into dist/
 ```
 

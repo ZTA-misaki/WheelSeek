@@ -11,11 +11,11 @@
 
 把鼠标滚轮变成网页视频的时间轴。**仅当指针位于视频播放区域，或视频处于全屏时**，向下滚动快进、向上滚动快退；单次步长可以按秒设置，也可以按帧设置。
 
-Manifest V3 · Chrome 114+ · v1.0.0
+Manifest V3 · Chrome 114+ · v1.1.0
 
 **语言：** 简体中文 · [English](README.en.md)
 
-[官网](https://zta-misaki.github.io/WheelSeek/) · [在线试用](https://zta-misaki.github.io/WheelSeek/try.html) · [下载 v1.0.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [反馈](https://github.com/ZTA-misaki/WheelSeek/issues)
+[官网](https://zta-misaki.github.io/WheelSeek/) · [在线试用](https://zta-misaki.github.io/WheelSeek/try.html) · [下载 v1.1.0](https://github.com/ZTA-misaki/WheelSeek/releases/latest) · [反馈](https://github.com/ZTA-misaki/WheelSeek/issues)
 
 ## 界面预览
 
@@ -33,13 +33,14 @@ Manifest V3 · Chrome 114+ · v1.0.0
 - **按帧自动暂停**：按帧步进时暂停视频，方便逐帧查看；可在弹窗中关闭。
 - **步进提示**：在视频上方短暂显示“快进 5 秒”“快退 1 帧”及当前时间，全屏时同样显示；可关闭。
 - **触控板友好**：普通滚轮一格计一步；高精度触控板的小幅事件会先累计到阈值再触发，触发过一步后的惯性小事件不会继续累加。
+- **五种界面语言**：简体中文、English、日本語、한국어、Русский。在弹窗右下角切换，默认跟随浏览器语言；界面文字与步进提示一起切换。
 - **其他**：开关总闸、设置自动保存、恢复默认、跟随系统深浅色、支持 iframe 内视频、越界时停在 `0` 或视频结尾 / 可寻址范围边界。
 
 ## 安装
 
 ### 加载发布包（推荐）
 
-1. 从 [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) 下载 `WheelSeek-1.0.0.zip`，解压到一个固定目录。解压后的目录里应直接看到 `manifest.json`，不要再额外套一层文件夹。
+1. 从 [Releases](https://github.com/ZTA-misaki/WheelSeek/releases/latest) 下载 `WheelSeek-1.1.0.zip`，解压到一个固定目录。解压后的目录里应直接看到 `manifest.json`，不要再额外套一层文件夹。
 2. 在 Chrome 地址栏打开 `chrome://extensions`。
 3. 打开右上角的 **开发者模式**。
 4. 点击 **加载已解压的扩展程序**，选择解压后的目录。
@@ -77,6 +78,7 @@ Chrome 禁止扩展修改 `chrome://`、Chrome 应用商店等内置页面，因
 | 设置 | 默认值 | 说明 |
 | --- | --- | --- |
 | 总开关（右上角） | 已开启 | 暂停后，WheelSeek 完全不拦截滚轮 |
+| 界面语言 | 跟随浏览器 | 简体中文 / English / 日本語 / 한국어 / Русский；切换后立即生效 |
 | 步进方式 | 按秒 | 在 **按秒 / 按帧** 之间切换，两种模式各自记住自己的步长 |
 | 单次步进 | 5 秒 | 按秒：0.1–600 秒，小数最多两位；按帧：1–600 的整数 |
 | 常用步长 | 5 秒 | 按秒为 1 / 3 / 5 / 10 / 30 秒；按帧为 1 / 5 / 10 / 30 / 60 帧 |
@@ -140,6 +142,7 @@ WheelSeek/
 ├── content.js           # 滚轮拦截、视频定位、按帧控制、提示层
 ├── popup.html/css/js    # 设置弹窗
 ├── icons/               # 16 / 32 / 48 / 128 图标
+├── _locales/            # 浏览器界面本地化：zh_CN / en / ja / ko / ru
 ├── docs/                # GitHub Pages 官网、界面截图与图标
 ├── store/               # Microsoft Edge Add-ons 上架素材与填写稿
 ├── tests/               # 单元测试、E2E、测试页与视频
@@ -155,8 +158,8 @@ WheelSeek/
 ## 开发与验证
 
 ```bash
-node --test tests/core.test.mjs     # 12 项纯逻辑单元测试
-node tests/e2e.mjs                  # 22 个场景的无头 Chromium E2E
+node --test tests/core.test.mjs     # 15 项纯逻辑单元测试
+node tests/e2e.mjs                  # 23 个场景的无头 Chromium E2E
 python tools/package.py             # 生成发布包到 dist/
 ```
 

@@ -178,12 +178,16 @@ async function popupUi() {
     const q = (selector) => document.querySelector(selector);
     const pressed = (selector) => q(selector).getAttribute('aria-pressed') === 'true';
     return {
+      documentLang: document.documentElement.lang,
+      documentTitle: document.title,
+      language: q('#language').value,
       enabled: q('#enabledToggle').checked,
       masterText: q('#masterText').textContent,
       configDisabled: q('#configFieldset').disabled,
       unit: pressed('#unitFrames') ? 'frames' : 'seconds',
       stepValue: q('#stepValue').value,
       stepUnit: q('#stepUnit').textContent,
+      stepValueLabel: q('#stepValueLabel').textContent,
       stepInvalid: q('#stepValue').getAttribute('aria-invalid') === 'true',
       frameHidden: q('#frameOptions').hidden,
       frameRate: q('#frameRate').value,
@@ -974,7 +978,119 @@ async function main() {
     await assertPopupErrorsAreClear();
   });
 
-  await runScenario('22 · no unexpected console errors during the run', async () => {
+  await runScenario('22 · five interface languages switch, persist, and fit in the popup', async () => {
+    await popup.cdp.send('Page.bringToFront');
+    await popup.cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+    const browserUiLanguage = await popup.cdp.evaluate('chrome.i18n.getUILanguage()');
+    const choices = ['en', 'ja', 'ko', 'ru', 'zh_CN', 'auto'];
+
+    for (const choice of choices) {
+      const code = Core.resolveLanguage(choice, browserUiLanguage);
+      const messages = Core.getMessages(code);
+      await popupSetSelect('#language', choice);
+      await waitForSaved();
+      await sleep(60);
+      const ui = await popupUi();
+      assert.equal(ui.language, choice);
+      assert.equal(ui.documentLang, messages.htmlLang);
+      assert.equal(ui.documentTitle, messages.documentTitle);
+      assert.equal(ui.masterText, messages.enabled);
+      assert.equal(ui.stepUnit, messages.unitSecondsShort);
+      assert.equal(ui.stepValueLabel, messages.stepValueLabelSeconds);
+      assert.equal(ui.hint, messages.stepHint(5, 'seconds', 'auto'));
+      assert.equal(ui.resetText, messages.reset);
+      assert.equal(ui.saveText, messages.saveSaved);
+      assert.equal(ui.width, 384);
+      assert.ok(ui.contentHeight <= 600, `${choice} seconds popup is too tall: ${ui.contentHeight}`);
+      assert.ok(ui.innerHeight >= ui.contentHeight, `${choice} seconds popup needs scrolling`);
+      const translated = await popup.cdp.evaluate(`(() => ({
+        texts: Object.fromEntries([...document.querySelectorAll('[data-i18n]')].map((el) => [el.getAttribute('data-i18n'), el.textContent])),
+        arias: Object.fromEntries([...document.querySelectorAll('[data-i18n-aria-label]')].map((el) => [el.getAttribute('data-i18n-aria-label'), el.getAttribute('aria-label')])),
+        titles: Object.fromEntries([...document.querySelectorAll('[data-i18n-title]')].map((el) => [el.getAttribute('data-i18n-title'), el.title])),
+      }))()`);
+      for (const [key, value] of Object.entries(translated.texts)) {
+        assert.equal(value, messages[key], `${choice} data-i18n "${key}"`);
+      }
+      for (const [key, value] of Object.entries(translated.arias)) {
+        assert.equal(value, messages[key], `${choice} aria-label "${key}"`);
+      }
+      for (const [key, value] of Object.entries(translated.titles)) {
+        assert.equal(value, messages[key], `${choice} title "${key}"`);
+      }
+    }
+
+    await popupSetSelect('#language', 'ja');
+    await waitForSaved();
+    await reloadPopup();
+    let ui = await popupUi();
+    assert.equal(ui.language, 'ja');
+    assert.equal(ui.documentLang, 'ja');
+    assert.equal(ui.documentTitle, Core.getMessages('ja').documentTitle);
+    assert.equal(ui.saveText, Core.getMessages('ja').saveAutoSaved);
+
+    await popupClick('#unitFrames');
+    await waitForSaved();
+    for (const choice of ['auto', 'zh_CN', 'en', 'ja', 'ko', 'ru']) {
+      const code = Core.resolveLanguage(choice, browserUiLanguage);
+      const messages = Core.getMessages(code);
+      await popupSetSelect('#language', choice);
+      await waitForSaved();
+      await sleep(60);
+      ui = await popupUi();
+      assert.equal(ui.language, choice);
+      assert.equal(ui.stepUnit, messages.unitFramesShort);
+      assert.equal(ui.stepValueLabel, messages.stepValueLabelFrames);
+      assert.equal(ui.hint, messages.stepHint(1, 'frames', 'auto'));
+      assert.equal(ui.width, 384);
+      assert.ok(ui.contentHeight <= 600, `${choice} frames popup is too tall: ${ui.contentHeight}`);
+      assert.ok(ui.innerHeight >= ui.contentHeight, `${choice} frames popup needs scrolling`);
+    }
+
+    await page.navigate(`${server.origin}/tests/fixtures/demo.html`);
+    await waitFor(
+      async () =>
+        page.cdp.evaluate(
+          "Boolean(window.__video && window.__ready && window.__state && document.readyState === 'complete')",
+        ),
+      { timeout: 15000, label: 'demo page after language switch' },
+    );
+    await page.cdp.evaluate('window.__ready');
+    await waitFor(async () => (await getPageState()).readyState >= 2, { timeout: 10000, label: 'video ready after language switch' });
+    await page.cdp.send('Page.bringToFront');
+    await page.cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+    for (const language of ['en', 'ja', 'ko', 'ru']) {
+      const messages = Core.getMessages(language);
+      await setSettings({ language });
+      const prepared = await prepareVideo(10);
+      const point = centerOf(prepared.rect);
+      await wheelAt(point.x, point.y, 100);
+      const state = await waitForToastVisible();
+      assert.equal(state.toast.title, `${messages.fastForward} ${messages.amount(5, 'seconds')}`);
+      await waitForToastClosed();
+    }
+
+    const koreanMessages = Core.getMessages('ko');
+    await setSettings({ language: 'ko', unit: 'frames', frames: 1, frameRate: 24, pauseOnFrameStep: true });
+    const preparedK = await prepareVideo(10);
+    await page.cdp.evaluate('window.__video.play()');
+    await sleep(80);
+    const pointK = centerOf(preparedK.rect);
+    await wheelAt(pointK.x, pointK.y, 100);
+    const koreanToast = await waitForToastVisible();
+    assert.equal(koreanToast.toast.title, `${koreanMessages.fastForward} ${koreanMessages.amount(1, 'frames')}`);
+    assert.ok(koreanToast.toast.time.includes(koreanMessages.pausedSuffix.trim()), 'localized pause suffix');
+    await waitForToastClosed();
+
+    await setSettings();
+    await popup.cdp.send('Page.bringToFront');
+    await reloadPopup();
+    ui = await popupUi();
+    assert.equal(ui.language, 'auto');
+    assert.equal(ui.documentLang, Core.getMessages(Core.resolveLanguage('auto', browserUiLanguage)).htmlLang);
+    await assertPopupErrorsAreClear();
+  });
+
+  await runScenario('23 · no unexpected console errors during the run', async () => {
     assert.deepEqual(page.errors, [], `page console errors: ${page.errors.join('\n')}`);
     assert.deepEqual(popup.errors, [], `popup console errors: ${popup.errors.join('\n')}`);
   });

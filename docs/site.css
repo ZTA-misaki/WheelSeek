@@ -1725,11 +1725,36 @@ html.lang-en .showcase-copy h2 {
   line-height: 1.88;
 }
 
+.language-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-chips li {
+  padding: 4px 10px;
+  border: 1px solid var(--showcase-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(248, 242, 232, 0.8);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
 .showcase-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin: 30px 0 32px;
+}
+
+.language-chips + .showcase-list {
+  margin-top: 23px;
 }
 
 .showcase-list li {

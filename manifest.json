@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "WheelSeek 滚轮快进",
+  "name": "__MSG_extName__",
   "short_name": "WheelSeek",
-  "version": "1.0.0",
-  "description": "鼠标悬停在视频画面上，或视频全屏时，用滚轮按秒或按帧快进、快退。",
-  "homepage_url": "https://github.com/ZTA-misaki/WheelSeek",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "zh_CN",
+  "homepage_url": "https://zta-misaki.github.io/WheelSeek/",
   "minimum_chrome_version": "114",
   "permissions": ["storage"],
   "icons": {
@@ -14,7 +15,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "WheelSeek 滚轮快进",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -7,7 +7,7 @@
     <title>WheelSeek — Let the wheel move time.</title>
     <meta
       name="description"
-      content="WheelSeek is a Chrome extension that takes over your mouse wheel only over video: scroll down to fast-forward, scroll up to rewind, with steps in seconds or frames."
+      content="WheelSeek is a Chrome extension that takes over your mouse wheel only over video: scroll down to fast-forward, scroll up to rewind, with steps in seconds or frames. The interface speaks five languages."
     />
     <meta name="theme-color" content="#f4f0e7" />
     <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/en/" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="WheelSeek — Let the wheel move time." />
     <meta
       property="og:description"
-      content="Takes over the wheel only over video. Scroll down to fast-forward, up to rewind — five seconds at a time, or frame by frame."
+      content="Takes over the wheel only over video. Scroll down to fast-forward, up to rewind — five seconds at a time, or frame by frame. Five interface languages."
     />
     <meta property="og:url" content="https://zta-misaki.github.io/WheelSeek/en/" />
     <meta property="og:image" content="https://zta-misaki.github.io/WheelSeek/en/og-card.png" />
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="WheelSeek — Let the wheel move time." />
     <meta
       name="twitter:description"
-      content="Takes over the wheel only over video. Scroll down to fast-forward, up to rewind — five seconds at a time, or frame by frame."
+      content="Takes over the wheel only over video. Scroll down to fast-forward, up to rewind — five seconds at a time, or frame by frame. Five interface languages."
     />
     <meta name="twitter:image" content="https://zta-misaki.github.io/WheelSeek/en/og-card.png" />
     <link rel="stylesheet" href="../site.css" />
@@ -44,11 +44,11 @@
         "name": "WheelSeek",
         "url": "https://zta-misaki.github.io/WheelSeek/en/",
         "sameAs": "https://github.com/ZTA-misaki/WheelSeek",
-        "description": "WheelSeek is a Chrome extension that takes over your mouse wheel only over video: scroll down to fast-forward, scroll up to rewind, with steps in seconds or frames.",
+        "description": "WheelSeek is a Chrome extension that takes over your mouse wheel only over video: scroll down to fast-forward, scroll up to rewind, with steps in seconds or frames. The interface speaks five languages.",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome 114+",
-        "softwareVersion": "1.0.0",
-        "downloadUrl": "https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip",
+        "softwareVersion": "1.1.0",
+        "downloadUrl": "https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip",
         "codeRepository": "https://github.com/ZTA-misaki/WheelSeek",
         "license": "https://github.com/ZTA-misaki/WheelSeek/blob/main/LICENSE",
         "screenshot": "https://zta-misaki.github.io/WheelSeek/popup-light.png",
@@ -113,7 +113,7 @@
           </button>
           <a
             class="button button--primary button--small"
-            href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+            href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
           >
             Download
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
@@ -141,10 +141,10 @@
             <div class="hero-actions">
               <a
                 class="button button--primary button--large"
-                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-                Download v1.0.0
+                Download v1.1.0
               </a>
               <a
                 class="button button--ghost button--large"
@@ -158,7 +158,7 @@
             </div>
             <ul class="hero-meta" aria-label="Product facts">
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Chrome 114+</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>About 300 KB</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>About 700 KB</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>MIT licensed</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>No network requests</li>
             </ul>
@@ -422,8 +422,15 @@
             <p class="eyebrow eyebrow--light">The popup</p>
             <h2 id="interface-title">Every setting,<br />right at hand.</h2>
             <p class="showcase-lede">
-              A 384-pixel popup with no nested menus and no Save button. Changes apply instantly and stay in Chrome sync.
+              A 384-pixel popup with no nested menus and no Save button. Changes apply instantly and stay in Chrome sync. The interface comes in five languages, switched from the bottom row or left on Auto to follow the browser.
             </p>
+            <ul class="language-chips" aria-label="Interface languages">
+              <li lang="zh-CN">简体中文</li>
+              <li lang="en">English</li>
+              <li lang="ja">日本語</li>
+              <li lang="ko">한국어</li>
+              <li lang="ru">Русский</li>
+            </ul>
             <ul class="showcase-list">
               <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Seconds and frames each remember their own step</li>
               <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Direction, trigger key, pause and toast are all adjustable</li>
@@ -453,8 +460,8 @@
                   data-popup-shot="light"
                   src="../popup-light.png"
                   width="384"
-                  height="526"
-                  alt="WheelSeek settings popup, light theme: step by seconds, 5 seconds at a time"
+                  height="532"
+                  alt="WheelSeek settings popup, light theme: step by seconds, 5 seconds at a time, with a language selector at the bottom"
                   decoding="async"
                 />
                 <img
@@ -462,8 +469,8 @@
                   data-popup-shot="dark"
                   src="../popup-dark.png"
                   width="384"
-                  height="580"
-                  alt="WheelSeek settings popup, dark theme: step by frames, one frame at a time"
+                  height="586"
+                  alt="WheelSeek settings popup, dark theme: step by frames, one frame at a time, with a language selector at the bottom"
                   decoding="async"
                   hidden
                 />
@@ -486,7 +493,7 @@
             <li class="install-step">
               <span class="install-num">01</span>
               <h3>Download and unzip</h3>
-              <p>Download <code>WheelSeek-1.0.0.zip</code> and extract it into a permanent folder. You should see <code>manifest.json</code> directly inside it.</p>
+              <p>Download <code>WheelSeek-1.1.0.zip</code> and extract it into a permanent folder. You should see <code>manifest.json</code> directly inside it.</p>
             </li>
             <li class="install-step">
               <span class="install-num">02</span>
@@ -504,15 +511,15 @@
             <div class="download-copy">
               <p class="eyebrow">Ready when you are</p>
               <h3>Save your next scroll<br />for the video.</h3>
-              <p>Chrome 114+ · about 300 KB · free and open source</p>
+              <p>Chrome 114+ · about 700 KB · free and open source</p>
             </div>
             <div class="download-actions">
               <a
                 class="button button--primary button--large"
-                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-                Download v1.0.0
+                Download v1.1.0
               </a>
               <a
                 class="button button--ghost button--large"
@@ -556,6 +563,10 @@
               <details>
                 <summary>Will my viewing data be uploaded?</summary>
                 <p>No. There are no network requests, analytics or accounts. Settings live in Chrome extension storage; if browser sync is on, they sync with your browser.</p>
+              </details>
+              <details>
+                <summary>Which languages does the interface support?</summary>
+                <p>The popup and step toast support Simplified Chinese, English, Japanese, Korean and Russian. Switch from the bottom row of the popup; Auto follows the browser language. Changes apply immediately.</p>
               </details>
               <details>
                 <summary>Nothing happens after installing?</summary>

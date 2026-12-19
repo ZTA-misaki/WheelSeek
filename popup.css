@@ -350,6 +350,10 @@ select:focus-visible {
   gap: 12px;
 }
 
+.card-heading > div:first-child {
+  min-width: 0;
+}
+
 .card-heading h2 {
   margin: 0;
   color: #faf6ef;
@@ -364,7 +368,7 @@ select:focus-visible {
   color: rgba(247, 242, 234, 0.57);
   font-size: 10.5px;
   line-height: 1.35;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .mode-switch {
@@ -378,6 +382,7 @@ select:focus-visible {
 }
 
 .mode-button {
+  white-space: nowrap;
   height: 26px;
   padding: 0 11px;
   border: 0;
@@ -533,6 +538,17 @@ select:focus-visible {
   font-weight: 690;
 }
 
+html[lang="en"] .preset-button,
+html[lang="ru"] .preset-button {
+  padding: 0 2px;
+  font-size: 10px;
+}
+
+html[lang="ja"] .preset-button {
+  padding: 0 2px;
+  font-size: 9.5px;
+}
+
 .frame-options {
   display: flex;
   align-items: center;
@@ -561,7 +577,7 @@ select:focus-visible {
   color: rgba(248, 244, 236, 0.48);
   font-size: 10px;
   line-height: 1.35;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 /* Selects */
@@ -664,7 +680,7 @@ select:focus-visible {
   color: var(--muted);
   font-size: 10.5px;
   line-height: 1.3;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .row-divider {
@@ -682,6 +698,7 @@ select:focus-visible {
 }
 
 .segment-button {
+  white-space: nowrap;
   height: 26px;
   min-width: 48px;
   padding: 0 12px;
@@ -795,23 +812,19 @@ select:focus-visible {
 }
 
 .check-copy > span {
-  overflow: hidden;
   color: var(--ink);
   font-size: 11.5px;
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: 0.005em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .check-copy small {
-  overflow: hidden;
   color: var(--muted);
   font-size: 9.5px;
   line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 /* Footer */
@@ -820,9 +833,32 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   min-height: 20px;
   margin-top: 12px;
   padding: 0 2px;
+}
+
+.footer-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.language-select select {
+  width: 116px;
+  height: 28px;
+  padding: 0 23px 0 8px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.language-select::after {
+  right: 8px;
 }
 
 .save-state {

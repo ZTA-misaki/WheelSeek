@@ -7,7 +7,7 @@
     <title>WheelSeek — 把滚轮，交给时间。</title>
     <meta
       name="description"
-      content="WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：向下快进、向上快退，可按秒或按帧设置步长。"
+      content="WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：按秒或按帧快进、快退，界面支持简体中文、English、日本語、한국어、Русский。"
     />
     <meta name="theme-color" content="#f4f0e7" />
     <link rel="canonical" href="https://zta-misaki.github.io/WheelSeek/" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="WheelSeek — 把滚轮，交给时间。" />
     <meta
       property="og:description"
-      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。"
+      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。界面支持 5 种语言。"
     />
     <meta property="og:url" content="https://zta-misaki.github.io/WheelSeek/" />
     <meta property="og:image" content="https://zta-misaki.github.io/WheelSeek/og-card.png" />
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="WheelSeek — 把滚轮，交给时间。" />
     <meta
       name="twitter:description"
-      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。"
+      content="只在视频上接管滚轮。向下快进，向上快退；每次 5 秒，或一帧一帧来。界面支持 5 种语言。"
     />
     <meta name="twitter:image" content="https://zta-misaki.github.io/WheelSeek/og-card.png" />
     <link rel="stylesheet" href="site.css" />
@@ -44,11 +44,11 @@
         "name": "WheelSeek",
         "url": "https://zta-misaki.github.io/WheelSeek/",
         "sameAs": "https://github.com/ZTA-misaki/WheelSeek",
-        "description": "WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：向下快进、向上快退，可按秒或按帧设置步长。",
+        "description": "WheelSeek 是一款只在视频画面上接管鼠标滚轮的 Chrome 扩展：按秒或按帧快进、快退，界面支持简体中文、English、日本語、한국어、Русский。",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome 114+",
-        "softwareVersion": "1.0.0",
-        "downloadUrl": "https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip",
+        "softwareVersion": "1.1.0",
+        "downloadUrl": "https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip",
         "codeRepository": "https://github.com/ZTA-misaki/WheelSeek",
         "license": "https://github.com/ZTA-misaki/WheelSeek/blob/main/LICENSE",
         "screenshot": "https://zta-misaki.github.io/WheelSeek/popup-light.png",
@@ -113,7 +113,7 @@
           </button>
           <a
             class="button button--primary button--small"
-            href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+            href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
           >
             下载
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
@@ -141,10 +141,10 @@
             <div class="hero-actions">
               <a
                 class="button button--primary button--large"
-                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-                下载 v1.0.0
+                下载 v1.1.0
               </a>
               <a
                 class="button button--ghost button--large"
@@ -158,7 +158,7 @@
             </div>
             <ul class="hero-meta" aria-label="产品信息">
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Chrome 114+</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>约 300 KB</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>约 700 KB</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>MIT 开源</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>无网络请求</li>
             </ul>
@@ -422,8 +422,15 @@
             <p class="eyebrow eyebrow--light">The popup</p>
             <h2 id="interface-title">设置，<br />就在指尖。</h2>
             <p class="showcase-lede">
-              一个 384 像素宽的小弹窗，没有二级菜单，也没有“保存”按钮。修改即时生效，并保存在 Chrome 同步里。
+              一个 384 像素宽的小弹窗，没有二级菜单，也没有“保存”按钮。修改即时生效，并保存在 Chrome 同步里。界面有 5 种语言，在弹窗右下角切换，默认跟随浏览器。
             </p>
+            <ul class="language-chips" aria-label="界面语言">
+              <li lang="zh-CN">简体中文</li>
+              <li lang="en">English</li>
+              <li lang="ja">日本語</li>
+              <li lang="ko">한국어</li>
+              <li lang="ru">Русский</li>
+            </ul>
             <ul class="showcase-list">
               <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>按秒 / 按帧 两套步长，各自记忆</li>
               <li><span class="check-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>方向、触发键、暂停与提示，都能关掉</li>
@@ -453,8 +460,8 @@
                   data-popup-shot="light"
                   src="popup-light.png"
                   width="384"
-                  height="526"
-                  alt="WheelSeek 设置弹窗的明亮主题：按秒步进，单次 5 秒"
+                  height="532"
+                  alt="WheelSeek 设置弹窗的明亮主题：按秒步进，单次 5 秒，底部有语言选择器"
                   decoding="async"
                 />
                 <img
@@ -462,8 +469,8 @@
                   data-popup-shot="dark"
                   src="popup-dark.png"
                   width="384"
-                  height="580"
-                  alt="WheelSeek 设置弹窗的暗色主题：按帧步进，单次 1 帧"
+                  height="586"
+                  alt="WheelSeek 设置弹窗的暗色主题：按帧步进，单次 1 帧，底部有语言选择器"
                   decoding="async"
                   hidden
                 />
@@ -486,7 +493,7 @@
             <li class="install-step">
               <span class="install-num">01</span>
               <h3>下载并解压</h3>
-              <p>下载 <code>WheelSeek-1.0.0.zip</code>，解压到一个固定目录。解压后应直接看到 <code>manifest.json</code>。</p>
+              <p>下载 <code>WheelSeek-1.1.0.zip</code>，解压到一个固定目录。解压后应直接看到 <code>manifest.json</code>。</p>
             </li>
             <li class="install-step">
               <span class="install-num">02</span>
@@ -504,15 +511,15 @@
             <div class="download-copy">
               <p class="eyebrow">Ready when you are</p>
               <h3>把下一格滚轮，<br />留给视频。</h3>
-              <p>Chrome 114+ · 约 300 KB · 免费开源</p>
+              <p>Chrome 114+ · 约 700 KB · 免费开源</p>
             </div>
             <div class="download-actions">
               <a
                 class="button button--primary button--large"
-                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.0.0/WheelSeek-1.0.0.zip"
+                href="https://github.com/ZTA-misaki/WheelSeek/releases/download/v1.1.0/WheelSeek-1.1.0.zip"
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-                下载 v1.0.0
+                下载 v1.1.0
               </a>
               <a
                 class="button button--ghost button--large"
@@ -556,6 +563,10 @@
               <details>
                 <summary>会上传我的观看数据吗？</summary>
                 <p>不会。没有网络请求、统计或账号。设置保存在 Chrome 扩展存储中；如果开启 Chrome 同步，设置会跟随浏览器同步。</p>
+              </details>
+              <details>
+                <summary>界面支持哪些语言？</summary>
+                <p>弹窗和步进提示支持简体中文、English、日本語、한국어、Русский。在弹窗右下角切换，默认跟随浏览器语言；切换后立即生效。</p>
               </details>
               <details>
                 <summary>安装之后没有反应？</summary>

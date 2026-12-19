@@ -4,11 +4,14 @@
   const Core = globalThis.WheelSeekCore;
   if (!Core) throw new Error('WheelSeek shared core did not load');
 
+  const browserLanguage =
+    typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function'
+      ? chrome.i18n.getUILanguage()
+      : navigator.language;
   const PRESETS = Object.freeze({
     seconds: Object.freeze([1, 3, 5, 10, 30]),
     frames: Object.freeze([1, 5, 10, 30, 60]),
   });
-  const RESET_LABEL = '恢复默认';
 
   const els = {
     master: document.getElementById('masterControl'),
@@ -33,34 +36,62 @@
     pauseOnFrameStep: document.getElementById('pauseOnFrameStep'),
     pauseDesc: document.getElementById('pauseDesc'),
     showToast: document.getElementById('showToast'),
+    languageSelect: document.getElementById('language'),
     saveState: document.getElementById('saveState'),
     saveText: document.getElementById('saveText'),
     resetButton: document.getElementById('resetButton'),
   };
 
   let state = Core.createDefaultSettings();
+  let messages = Core.getMessages(Core.resolveLanguage(state.language, browserLanguage));
+  let saveStateKind = 'idle';
+  let saveMessageKey = 'saveIdle';
   let revision = 0;
   let saveQueue = Promise.resolve();
   let resetFeedbackTimer = null;
 
-  function setSaveStatus(kind, message) {
+  function setSaveStatus(kind, messageKey) {
+    saveStateKind = kind;
+    saveMessageKey = messageKey;
     els.saveState.dataset.state = kind;
-    els.saveText.textContent = message;
+    els.saveText.textContent = messages[messageKey];
+  }
+
+  function refreshSaveStatus() {
+    els.saveState.dataset.state = saveStateKind;
+    els.saveText.textContent = messages[saveMessageKey];
+  }
+
+  function applyTranslations() {
+    document.documentElement.lang = messages.htmlLang;
+    document.title = messages.documentTitle;
+    for (const element of document.querySelectorAll('[data-i18n]')) {
+      const value = messages[element.getAttribute('data-i18n')];
+      if (typeof value === 'string') element.textContent = value;
+    }
+    for (const element of document.querySelectorAll('[data-i18n-aria-label]')) {
+      const value = messages[element.getAttribute('data-i18n-aria-label')];
+      if (typeof value === 'string') element.setAttribute('aria-label', value);
+    }
+    for (const element of document.querySelectorAll('[data-i18n-title]')) {
+      const value = messages[element.getAttribute('data-i18n-title')];
+      if (typeof value === 'string') element.title = value;
+    }
   }
 
   function queueSave() {
     const snapshot = Core.normalizeSettings(state);
     const revisionAtRequest = revision;
-    setSaveStatus('saving', '正在保存…');
+    setSaveStatus('saving', 'saveSaving');
 
     saveQueue = saveQueue
       .then(async () => {
         await chrome.storage.sync.set({ settings: snapshot });
-        if (revisionAtRequest === revision) setSaveStatus('saved', '已保存');
+        if (revisionAtRequest === revision) setSaveStatus('saved', 'saveSaved');
       })
       .catch((error) => {
         console.error('WheelSeek: failed to save settings', error);
-        if (revisionAtRequest === revision) setSaveStatus('error', '保存失败，请重试');
+        if (revisionAtRequest === revision) setSaveStatus('error', 'saveFailed');
       });
   }
 
@@ -94,9 +125,7 @@
 
   function updatePresets() {
     const unit = state.unit;
-    const frames = unit === Core.UNITS.FRAMES;
     const currentValue = Core.getStepValue(state);
-    const suffix = frames ? '帧' : '秒';
     const fragment = document.createDocumentFragment();
 
     for (const value of PRESETS[unit]) {
@@ -104,8 +133,8 @@
       button.type = 'button';
       button.className = 'preset-button';
       button.dataset.value = String(value);
-      button.textContent = `${value}${suffix}`;
-      button.setAttribute('aria-label', `单次${frames ? '步进' : '跳转'} ${value} ${suffix}`);
+      button.textContent = messages.amount(value, unit);
+      button.setAttribute('aria-label', messages.presetAria(value, unit));
       setPressed(button, value === currentValue);
       fragment.appendChild(button);
     }
@@ -113,6 +142,8 @@
   }
 
   function render(options = {}) {
+    messages = Core.getMessages(Core.resolveLanguage(state.language, browserLanguage));
+    applyTranslations();
     const frames = isFrames();
     const valueKey = frames ? 'frames' : 'seconds';
     const currentValue = state[valueKey];
@@ -121,29 +152,21 @@
 
     els.enabledToggle.checked = enabled;
     els.master.classList.toggle('is-on', enabled);
-    els.masterText.textContent = enabled ? '已开启' : '已暂停';
+    els.masterText.textContent = enabled ? messages.enabled : messages.paused;
     els.configFieldset.disabled = !enabled;
 
     setPressed(els.unitSeconds, !frames);
     setPressed(els.unitFrames, frames);
 
-    els.stepValueLabel.textContent = frames ? '单次步进帧数' : '单次步进秒数';
+    els.stepValueLabel.textContent = frames ? messages.stepValueLabelFrames : messages.stepValueLabelSeconds;
     els.stepValue.min = String(limit.min);
     els.stepValue.max = String(limit.max);
     els.stepValue.step = frames ? '1' : '0.1';
     els.stepValue.inputMode = frames ? 'numeric' : 'decimal';
     els.stepValue.removeAttribute('aria-invalid');
     if (!options.skipStepValue) els.stepValue.value = Core.formatNumber(currentValue);
-    els.stepUnit.textContent = frames ? '帧' : '秒';
-
-    if (frames) {
-      els.stepHint.textContent =
-        state.frameRate === 'auto'
-          ? `每次滚动跳转 ${state.frames} 帧（按自动帧率换算）`
-          : `每次滚动跳转 ${state.frames} 帧 · ${Core.formatNumber(state.frameRate)} fps`;
-    } else {
-      els.stepHint.textContent = `每次滚动跳转 ${Core.formatNumber(state.seconds)} 秒`;
-    }
+    els.stepUnit.textContent = frames ? messages.unitFramesShort : messages.unitSecondsShort;
+    els.stepHint.textContent = messages.stepHint(currentValue, state.unit, state.frameRate);
 
     els.frameOptions.hidden = !frames;
     updateFrameRateSelect();
@@ -155,9 +178,12 @@
     els.pauseOnFrameStep.checked = state.pauseOnFrameStep;
     els.pauseOnFrameStep.disabled = !frames;
     els.pauseOption.classList.toggle('is-unavailable', !frames);
-    els.pauseDesc.textContent = frames ? '步进后保持暂停' : '仅按帧时可用';
+    els.pauseDesc.textContent = frames ? messages.pauseDescriptionOn : messages.pauseDescriptionOff;
     els.showToast.checked = state.showToast;
 
+    els.languageSelect.value = state.language;
+    els.resetButton.textContent = resetFeedbackTimer ? messages.resetDone : messages.reset;
+    refreshSaveStatus();
     updatePresets();
   }
 
@@ -191,7 +217,7 @@
   function resetFeedback() {
     clearTimeout(resetFeedbackTimer);
     resetFeedbackTimer = null;
-    els.resetButton.textContent = RESET_LABEL;
+    els.resetButton.textContent = messages.reset;
   }
 
   function bindEvents() {
@@ -263,6 +289,10 @@
     els.showToast.addEventListener('change', () => {
       applyChange({ showToast: els.showToast.checked });
     });
+    els.languageSelect.addEventListener('change', () => {
+      if (state.language === els.languageSelect.value) return;
+      applyChange({ language: els.languageSelect.value });
+    });
 
     els.resetButton.addEventListener('click', () => {
       state = Core.createDefaultSettings();
@@ -270,7 +300,7 @@
       render();
       queueSave();
       clearTimeout(resetFeedbackTimer);
-      els.resetButton.textContent = '已恢复默认';
+      els.resetButton.textContent = messages.resetDone;
       resetFeedbackTimer = window.setTimeout(resetFeedback, 1600);
     });
   }
@@ -281,11 +311,11 @@
       state = Core.normalizeSettings(stored && stored.settings);
       revision += 1;
       render();
-      setSaveStatus('saved', '已自动保存');
+      setSaveStatus('saved', 'saveAutoSaved');
     } catch (error) {
       console.error('WheelSeek: failed to read settings', error);
       render();
-      setSaveStatus('error', '读取失败，已使用默认值');
+      setSaveStatus('error', 'loadFailed');
     }
   }
 

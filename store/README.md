@@ -10,10 +10,10 @@ Microsoft Edge 开发者注册 **免费**，可以用个人 GitHub 账号登录 
 
 ## 当前状态
 
-- **扩展 ZIP**：已准备，`../dist/WheelSeek-1.0.0.zip`（由 `python tools/package.py` 生成；manifest 位于 ZIP 根目录）。
-- **版本**：1.0.0
+- **扩展 ZIP**：已准备，`../dist/WheelSeek-1.1.0.zip`（由 `python tools/package.py` 生成；manifest 位于 ZIP 根目录）。
+- **版本**：1.1.0
 - **商店素材**：已在 `assets/` 中准备。
-- **提交状态**：等待在 Partner Center 登录并提交。提交后请在此记录 Partner Center 产品 ID、商店 URL 和审核状态。
+- **提交状态**：已暂停，尚未提交（未创建 Edge 开发者账户）。恢复该流程后，请在此记录 Partner Center 产品 ID、商店 URL 和审核状态。
 
 登录入口：<https://partner.microsoft.com/dashboard/microsoftedge/public/login>  
 官方文档：[发布 Microsoft Edge 扩展](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension)
@@ -21,7 +21,7 @@ Microsoft Edge 开发者注册 **免费**，可以用个人 GitHub 账号登录 
 ## 提交流程与填写值
 
 1. 打开 Partner Center，登录后进入 **Microsoft Edge** 工作区，选择 **Create new extension**。
-2. 上传 `../dist/WheelSeek-1.0.0.zip`。
+2. 上传 `../dist/WheelSeek-1.1.0.zip`。
 3. **Availability**：Visibility 选择 `Public`；Markets 保持默认的全部市场。
 4. **Properties**：
    - Category：`Productivity`

@@ -58,9 +58,9 @@ E2E 会：
 
 最近一次本地结果（2026-12-20，macOS，Microsoft Edge 159.0.4402.55，`--headless=new`）：
 
-- 单元测试：**12 / 12** 通过；
-- E2E：**22 / 22** 场景通过，约 12 秒；
-- 针对打包后的 `dist/WheelSeek-1.0.0/` 目录再跑一次 E2E，同样 **22 / 22** 通过，确认发布包不依赖 `tests/` 或 `tools/`；
+- 单元测试：**15 / 15** 通过；
+- E2E：**23 / 23** 场景通过，约 22 秒；
+- 针对打包后的 `dist/WheelSeek-1.1.0/` 目录再跑一次 E2E，同样 **23 / 23** 通过，确认发布包不依赖 `tests/` 或 `tools/`；
 - 自动化测试没有在 Google Chrome 稳定版上单独跑过；扩展只使用 Chromium 标准 API。
 
 报告、界面截图在 `tests/artifacts/WheelSeek-e2e-report.json` 和 `docs/popup-{light,dark}.png`。失败时 `tests/artifacts/` 会保留页面与弹窗截图；`tests/artifacts/` 是临时排错文件，不参与打包，也不入库。
@@ -73,6 +73,7 @@ E2E 会：
 | --- | --- |
 | `manifest.json` | MV3 声明；仅 `storage` 权限；内容脚本 `document_start`、`all_frames`、`match_about_blank`、`match_origin_as_fallback` |
 | `shared.js` | 设置 schema、归一化、秒/帧换算、帧定位、滚轮手势判定、时间格式等纯函数；挂到 `globalThis.WheelSeekCore`，Node 下也可 `require` |
+| `_locales/` | `zh_CN` / `en` / `ja` / `ko` / `ru` 的扩展名称、描述与默认标题本地化消息 |
 | `content.js` | 在隔离世界监听 `wheel` 捕获阶段；解析视频；读取设置；执行 seek；帧率学习；Shadow DOM 提示层 |
 | `popup.html / popup.css / popup.js` | 弹窗界面与 `chrome.storage.sync` 持久化 |
 | `tests/core.test.mjs` | 纯逻辑单元测试 |
@@ -91,6 +92,7 @@ E2E 会：
 ```json
 {
   "enabled": true,
+  "language": "auto",
   "unit": "seconds",
   "seconds": 5,
   "frames": 1,
@@ -106,6 +108,7 @@ E2E 会：
 - 按帧的取值被夹到 `1–600`，并四舍五入为整数。
 - `frameRate` 是 `"auto"` 或 `1–240` 的数字；弹窗提供常用值 23.976 / 24 / 25 / 29.97 / 30 / 48 / 50 / 59.94 / 60 / 120。
 - `modifier` 只能是 `none` / `alt` / `shift`。
+- `language` 是 `auto` 或 `zh_CN` / `en` / `ja` / `ko` / `ru`；`auto` 按浏览器界面语言解析，未匹配时回退英语。
 - `normalizeSettings` 会修正缺字段、非法值和类型错误，且是幂等的。
 
 弹窗每次有效修改都会立即 `chrome.storage.sync.set`；写入队列串行化，版本号用于避免旧写入的完成回调覆盖新状态。内容脚本在启动时读取一次设置，并通过 `storage.onChanged` 实时更新，因此不用刷新页面即可看到弹窗修改。
@@ -187,9 +190,16 @@ E2E 会：
 - host 设置 `pointer-events: none`，不会挡住视频控件；显示约 1100 ms，退出动画 190 ms。连续滚动会更新文字并重新计时。
 - 文案根据当前设置生成：“快进 / 快退 × 秒或帧”、`当前时间 / 总时长`；按帧自动暂停了正在播放的视频时追加“· 已暂停”。时长不是有限值时显示“直播”。
 
+## 界面语言
+
+- `shared.js` 的 `MESSAGES` 提供 `zh_CN`、`en`、`ja`、`ko`、`ru` 五套界面文案，覆盖弹窗、无障碍标签、步进提示与动态数量词；`resolveLanguage()` 把设置值 `auto` 解析为 `chrome.i18n.getUILanguage()`，未知浏览器语言回退到英语。
+- `settings.language` 存在 `chrome.storage.sync` 中，默认 `auto`。弹窗右下角切换后立即重新渲染当前界面，并更新之后的内容脚本提示。
+- `manifest.json` 的名称、描述与默认标题使用 `__MSG_*__`，由 `_locales/{zh_CN,en,ja,ko,ru}/messages.json` 提供给浏览器和扩展管理页使用。
+- 非中文界面的长文案在弹窗里允许换行；预设按钮在较长的语言中缩小字号，确保所有组合都不超过 Chrome 的 600 px 弹窗高度。
+
 ## 测试说明
 
-### 单元测试（12）
+### 单元测试（15）
 
 `tests/core.test.mjs` 覆盖：
 
@@ -199,8 +209,9 @@ E2E 会：
 - 帧定位在帧边界、帧内偏移、锚点过期时的结果；
 - 时间格式化、滚轮 delta 轴向选择、修饰键严格匹配；
 - 离散滚轮、触控板累计、方向 / 视频切换、时间间隔重置。
+- 语言解析、五套消息字典完整性、俄语数量词，以及 manifest / `_locales` 文案长度与完整性。
 
-### E2E（22 个场景）
+### E2E（23 个场景）
 
 1. 测试页与视频初态；
 2. 默认 5 秒快进 / 快退 + 提示文字 + 提示自动隐藏；已接管的事件不会到达页面级 `wheel` 监听器；
@@ -223,7 +234,8 @@ E2E 会：
 19. 输入校验（0 非法、失焦夹到 0.1；999 → 600；空值恢复）、步进按钮；
 20. 总开关禁用 / 启用、恢复默认；
 21. 刷新弹窗后设置保留，并检查所有交互控件都有可访问名称；
-22. 无页面 / 弹窗 console error。
+22. 五种界面语言切换、重新加载后持久化、两种步进模式下都不溢出；内容脚本提示按所选语言显示；
+23. 无页面 / 弹窗 console error。
 
 E2E 对帧精度的断言基于测试页自己的 `requestVideoFrameCallback` 记录，不只看 `currentTime` 的数字；初始失败时正是因为只比较了 `currentTime` 而发现实际画面仍停在上一帧，之后才加入了帧定位算法。
 

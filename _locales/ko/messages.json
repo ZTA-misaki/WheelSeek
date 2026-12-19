@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "WheelSeek — 휠로 동영상 탐색"
+  },
+  "extDescription": {
+    "message": "동영상 위에서 마우스 휠을 굴려 초 또는 프레임 단위로 앞뒤로 이동합니다. 전체 화면에서도 작동하며 동영상 밖은 평소대로 스크롤합니다."
+  },
+  "actionTitle": {
+    "message": "WheelSeek — 휠로 동영상 탐색"
+  }
+}

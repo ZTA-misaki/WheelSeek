@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "WheelSeek 滚轮快进"
+  },
+  "extDescription": {
+    "message": "鼠标悬停在视频画面上，或视频全屏时，用滚轮按秒或按帧快进、快退。"
+  },
+  "actionTitle": {
+    "message": "WheelSeek 滚轮快进"
+  }
+}

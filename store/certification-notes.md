@@ -19,6 +19,7 @@ Notes:
 - No network requests are made by the extension. There is no remote code.
 - No test accounts or credentials are required.
 - The extension does not collect or transmit user data. The privacy policy is at https://zta-misaki.github.io/WheelSeek/privacy.html.
+- The popup's bottom row includes an interface-language menu (Simplified Chinese, English, Japanese, Korean, Russian; Auto follows the browser). Chrome's `_locales` directory localizes the extension name and description.
 
 Source and usage documentation:
 

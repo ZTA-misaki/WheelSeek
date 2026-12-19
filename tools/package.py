@@ -47,6 +47,7 @@ def load_version() -> str:
 def collect_files() -> list[Path]:
     paths: list[Path] = [ROOT / name for name in CORE_FILES]
     paths.extend(sorted((ROOT / "icons").glob("icon*.png")))
+    paths.extend(sorted((ROOT / "_locales").glob("*/messages.json")))
     paths.extend(sorted((ROOT / "docs").glob("*.png")))
     missing = [str(path.relative_to(ROOT)) for path in paths if not path.is_file()]
     if missing:
@@ -104,6 +105,9 @@ def main() -> None:
         if any(name.startswith(("tests/", "tools/")) for name in names):
             raise SystemExit("Release archive unexpectedly includes tests or tools")
         manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
+        default_locale = manifest.get("default_locale")
+        if default_locale and f"_locales/{default_locale}/messages.json" not in names:
+            raise SystemExit(f"Missing default locale messages: {default_locale}")
         for icon_path in manifest["icons"].values():
             if icon_path not in names:
                 raise SystemExit(f"Missing declared icon in archive: {icon_path}")

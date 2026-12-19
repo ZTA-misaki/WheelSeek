@@ -8,6 +8,12 @@
   const FALLBACK_FPS = 30;
   const TOAST_VISIBLE_MS = 1100;
   const TOAST_EXIT_MS = 190;
+  const browserLanguage =
+    typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function'
+      ? chrome.i18n.getUILanguage()
+      : typeof navigator !== 'undefined'
+        ? navigator.language
+        : 'en';
 
   let settings = Core.createDefaultSettings();
   let settingsLoaded = false;
@@ -415,17 +421,18 @@
 
   function showSeekToast(video, forward, targetTime, wasPlaying) {
     if (!toast) toast = createToastController();
+    const messages = Core.getMessages(Core.resolveLanguage(settings.language, browserLanguage));
     const frames = settings.unit === Core.UNITS.FRAMES;
     const clockOptions = frames ? { milliseconds: true } : {};
     const currentLabel = Core.formatClock(targetTime, clockOptions);
-    let durationLabel = '直播';
+    let durationLabel = messages.live;
     if (Number.isFinite(video.duration) && video.duration > 0) {
       durationLabel = Core.formatClock(video.duration, clockOptions);
     }
-    const extra = frames && settings.pauseOnFrameStep && wasPlaying ? ' · 已暂停' : '';
-    const amount = frames ? `${settings.frames} 帧` : `${Core.formatNumber(settings.seconds)} 秒`;
+    const extra = frames && settings.pauseOnFrameStep && wasPlaying ? messages.pausedSuffix : '';
+    const amount = messages.amount(frames ? settings.frames : settings.seconds, settings.unit);
     toast.show({
-      title: `${forward ? '快进' : '快退'} ${amount}`,
+      title: `${forward ? messages.fastForward : messages.rewind} ${amount}`,
       time: `${currentLabel} / ${durationLabel}${extra}`,
       forward,
     });

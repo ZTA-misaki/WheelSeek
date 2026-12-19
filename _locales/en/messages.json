@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "WheelSeek — Scroll to seek"
+  },
+  "extDescription": {
+    "message": "Turn the mouse wheel into a video timeline. Scroll over video to seek by seconds or frames; works in fullscreen."
+  },
+  "actionTitle": {
+    "message": "WheelSeek — Scroll to seek"
+  }
+}

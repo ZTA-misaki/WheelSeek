@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 
@@ -8,6 +9,7 @@ const Core = require('../shared.js');
 test('defaults match the documented first-run experience', () => {
   assert.deepEqual(Core.createDefaultSettings(), {
     enabled: true,
+    language: 'auto',
     unit: 'seconds',
     seconds: 5,
     frames: 1,
@@ -32,6 +34,7 @@ test('normalizeSettings repairs invalid storage and clamps values', () => {
       modifier: 'alt',
       pauseOnFrameStep: false,
       showToast: false,
+      language: 'ja',
     }),
     {
       enabled: false,
@@ -43,6 +46,7 @@ test('normalizeSettings repairs invalid storage and clamps values', () => {
       modifier: 'alt',
       pauseOnFrameStep: false,
       showToast: false,
+      language: 'ja',
     },
   );
 
@@ -59,9 +63,62 @@ test('normalizeSettings repairs invalid storage and clamps values', () => {
   assert.equal(repaired.seconds, 0.1);
   assert.equal(repaired.frames, 1);
   assert.equal(repaired.frameRate, 'auto');
+  assert.equal(repaired.language, 'auto');
   assert.equal(repaired.modifier, 'none');
   assert.deepEqual(Core.normalizeSettings(null), Core.createDefaultSettings());
   assert.deepEqual(Core.normalizeSettings(repaired), repaired);
+});
+
+test('language resolution handles explicit choices, browser locales, and fallbacks', () => {
+  assert.equal(Core.resolveLanguage('auto', 'zh-Hans-CN'), 'zh_CN');
+  assert.equal(Core.resolveLanguage('auto', 'zh-Hant-TW'), 'zh_CN');
+  assert.equal(Core.resolveLanguage('auto', 'en-GB'), 'en');
+  assert.equal(Core.resolveLanguage('auto', 'ja-JP'), 'ja');
+  assert.equal(Core.resolveLanguage('auto', 'ko-KR'), 'ko');
+  assert.equal(Core.resolveLanguage('auto', 'ru-RU'), 'ru');
+  assert.equal(Core.resolveLanguage('auto', 'fr-FR'), 'en');
+  assert.equal(Core.resolveLanguage('en', 'ja-JP'), 'en');
+  assert.equal(Core.resolveLanguage('ru', 'zh-CN'), 'ru');
+  assert.equal(Core.resolveLanguage('invalid', 'ko-KR'), 'ko');
+});
+
+test('all five interface languages provide matching message sets and natural amounts', () => {
+  const keys = Object.keys(Core.getMessages('zh_CN')).sort();
+  for (const language of Core.LANGUAGE_IDS) {
+    const messages = Core.getMessages(language);
+    assert.deepEqual(Object.keys(messages).sort(), keys, `${language} message keys`);
+    for (const key of keys) {
+      assert.ok(['string', 'function'].includes(typeof messages[key]), `${language}.${key} type`);
+    }
+  }
+  assert.equal(Core.getMessages('en').amount(5, 'seconds'), '5 s');
+  assert.equal(Core.getMessages('en').amount(1, 'frames'), '1 frame');
+  assert.equal(Core.getMessages('en').amount(5, 'frames'), '5 frames');
+  assert.equal(Core.getMessages('ru').amount(1, 'frames'), '1 кадр');
+  assert.equal(Core.getMessages('ru').amount(2, 'frames'), '2 кадра');
+  assert.equal(Core.getMessages('ru').amount(5, 'frames'), '5 кадров');
+  assert.equal(Core.getMessages('ru').amount(21, 'frames'), '21 кадр');
+  assert.equal(Core.getMessages('ru').amount(11, 'frames'), '11 кадров');
+  assert.equal(Core.getMessages('ja').amount(5, 'seconds'), '5 秒');
+  assert.equal(Core.getMessages('ko').amount(1, 'frames'), '1프레임');
+});
+
+test('manifest and all browser-locale description overrides are complete', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.default_locale, 'zh_CN');
+  assert.equal(manifest.name, '__MSG_extName__');
+  assert.equal(manifest.description, '__MSG_extDescription__');
+  assert.equal(manifest.action.default_title, '__MSG_actionTitle__');
+  for (const language of Core.LANGUAGE_IDS) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../_locales/${language}/messages.json`, import.meta.url), 'utf8'),
+    );
+    for (const key of ['extName', 'extDescription', 'actionTitle']) {
+      assert.ok(messages[key] && typeof messages[key].message === 'string', `${language}.${key}`);
+    }
+    assert.ok(messages.extName.message.length <= 45, `${language} extension name is too long`);
+    assert.ok(messages.extDescription.message.length <= 132, `${language} extension description is too long`);
+  }
 });
 
 test('frame rate snapping and resolution handle automatic and manual modes', () => {

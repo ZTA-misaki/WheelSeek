@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "WheelSeek — ホイールで動画シーク"
+  },
+  "extDescription": {
+    "message": "動画の上でホイールを回すと、秒またはフレーム単位で前後にシーク。全画面でも使え、動画の外では通常どおりスクロールします。"
+  },
+  "actionTitle": {
+    "message": "WheelSeek — ホイールで動画シーク"
+  }
+}
